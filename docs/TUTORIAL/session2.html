@@ -1,0 +1,146 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+   <meta name="GENERATOR" content="Mozilla/4.5 [en] (X11; I; Linux 2.0.36 i686) [Netscape]">
+   <title>Scicos Home Page</title>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</head>
+<body text="#000000" bgcolor="#C0C0C0" link="#0000FF" vlink="#FF6666" alink="#FF0000" background="back2.gif" nosave>
+
+<ul>
+<center>
+<h1>
+<font size=+4>Scicos tutorial</font></h1></center>
+</ul>
+
+<center>
+<h2>
+<b><u><font color="#3366FF"><font size=+3>Session 2: Super Block</font></font></u></b></h2></center>
+<b>Below, we present a simple Scicos session to illustrate the use of Super
+Blocks.</b>
+<br>
+<hr WIDTH="100%"><b><font color="#3366FF"><font size=+1>Open an empty Scicos
+diagram</font></font></b>
+<br><b><font color="#000000">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+For that you can select </font><tt><font color="#FF0000">New<font size=+2>
+</font></font></tt><font color="#000000">in the</font><font color="#FF0000">
+<tt>Diagram<font size=+2> </font></tt></font>menu.</b>
+<p>
+<hr WIDTH="100%">
+<br><b><font color="#3366FF"><font size=+1>Construct a diagram by copying
+blocks from the palettes, see following figure</font></font></b>
+<br>
+<hr WIDTH="100%">
+<center><img SRC="superbl.gif" height=481 width=612>
+<br><b>Scicos diagram:&nbsp; </b><font size=+1>1</font>/s<font size=+1>
+
+</font><b>block is an integrator</b>
+<hr WIDTH="100%"></center>
+<b><font color="#3366FF"><font size=+1>Put the integrator and the gain
+blocks in a Super Block</font></font></b>
+<br><b><font color="#000000">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+For that you can select </font><font color="#FF0000"><tt>Region to Super
+Block</tt> </font><font color="#000000">in the </font><tt><font color="#FF0000">Diagram</font></tt></b><tt>
+</tt><b>menu, and select the region you want to put inside a Super Block.
+This can be done by clicking on the left mouse button to fix one corner
+of the rectangular region, moving the mouse to get the desired rectangle,
+and clicking again on the left button to fix the rectangle.</b>
+<hr WIDTH="100%">
+<center><img SRC="superbl1.gif" height=474 width=612>
+<br><b>The region to be put inside the super block is defined</b>
+<hr WIDTH="100%">
+<br><img SRC="superbl2.gif" height=474 width=612>
+<br><b>Super block is generated replacing the two blocks</b></center>
+
+<hr WIDTH="100%">
+<br><b><font color="#3366FF"><font size=+1>Inspect the interior of the
+Super Block</font></font></b>
+<br><b><font color="#000000">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+For that you select </font><tt><font color="#FF0000">Open/Set</font></tt><font color="#000000">in
+the</font><font color="#FF0000"> <tt>Diagram </tt></font>menu, and click
+on the Super Block. This opens up a new Scicos Diagram in a new Scilab
+graphic window.</b>
+<hr WIDTH="100%">
+<center><img SRC="superbli.gif" height=481 width=612>
+<br><b>The interior of the Super Block</b>
+<hr WIDTH="100%"></center>
+<b><font color="#3366FF"><font size=+1>Change the Gain Block parameter
+to 2, exit and simulate the Scicos diagram</font></font></b>
+<br><b><font color="#000000">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+For that you should select </font><tt><font color="#FF0000">Exit </font></tt><font color="#000000">in
+the</font><font color="#FF0000"> <tt>Diagram </tt></font>menu. This closes
+the corresponding window and activates the menus of main Scicos diagram.
+You can now simulate the diagram using
+<font color="#FF0000"><tt>Run</tt>
+</font><font color="#000000">in the</font><font color="#FF0000"> <tt>Simulate</tt></font>
+menu.</b>
+<hr WIDTH="100%">
+<center><img SRC="simul2.gif" height=487 width=622>
+<br><b>Simulation result</b>
+<br>
+<hr WIDTH="100%">
+<br><b><font color="#FF0000"><font size=+2>There is another way of constructing
+a Super block.&nbsp;</font></font></b>
+<hr WIDTH="100%"></center>
+<b><font size=+1><font color="#3366FF">Open an empty Scicos diagram and
+copy in it a </font><font color="#FF0000">Super block</font><font color="#3366FF">
+from </font><font color="#FF0000">Others </font><font color="#3366FF">palette</font></font></b>
+<center>
+<hr WIDTH="100%"><img SRC="sess291.gif" height=481 width=612>
+<br><b>The <font color="#FF0000">Super block</font> is empty in the
+<font color="#FF0000">Others
+</font>palette</b>
+<br>
+<hr WIDTH="100%"></center>
+<b><font size=+1><font color="#3366FF">Open the </font><font color="#FF0000">Super
+Block</font><font color="#3366FF"> by clicking on it and fill in the inside
+as follows</font></font></b>
+<br><b><font color="#3366FF">&nbsp;&nbsp;&nbsp; </font><font color="#000000">Clicking
+on a </font><font color="#FF0000">Super Block </font><font color="#000000">opens
+a new Scicos window. The inside of the </font><font color="#FF0000">Super
+Block</font><font color="#000000"> can now be edited.</font></b>
+<br>
+<hr WIDTH="100%">
+<center><img SRC="sess293.gif" height=481 width=612>
+<br><b>Note that Super Block ports must be numbered correctly</b>
+<br>
+<hr WIDTH="100%"></center>
+This <b>Super Block </b>will have two regular outputs and one activation
+input ports.&nbsp;
+<hr WIDTH="100%">
+<br><b><font size=+1><font color="#3366FF">Close the </font><font color="#FF0000">Super
+Block</font><font color="#3366FF"> by selecting Exit in the </font><font color="#FF0000">Diagram</font><font color="#3366FF">
+menu</font></font></b>
+<br>&nbsp;&nbsp;&nbsp; <b>You are then back to the original Scicos window</b>
+<br>
+<hr WIDTH="100%">
+<center><img SRC="sess294.gif" height=481 width=612>
+<br><b>Note that the ports are adjusted automatically</b>
+<br>
+<hr WIDTH="100%"></center>
+<b>Now the Super Block can be used like any other block. Connect its ports
+to other blocks and Simulate!</b>
+<table BORDER COLS=1 WIDTH="100%" NOSAVE >
+<tr>
+<td>&nbsp;<blink><font size=+1><a href="session3.html">I am ready for Session
+3</a></font></blink></td>
+</tr>
+
+<tr>
+<td>&nbsp;<font size=+1><a href="tutorial.html">I want to go back</a></font></td>
+</tr>
+</table>
+
+<hr><b>For more information about Scicos, send an e-mail to Doctor Scilab:
+<u><a href="mailto:Scilab@inria.fr">Scilab@inria.fr</a></u></b>
+<center>
+<hr>
+<br>&nbsp;
+<p><font size=-1>For suggestions about this Web server, send an e-mail
+to <b><a href="mailto:Scilab@inria.fr">Scilab@inria.fr</a></b></font></center>
+
+<p><br>
+</body>
+</html>

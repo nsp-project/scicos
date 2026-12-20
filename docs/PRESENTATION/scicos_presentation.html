@@ -1,0 +1,665 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+  <title>scicos presentation</title>
+                                         
+  <meta http-equiv="content-type"
+ content="text/html; charset=ISO-8859-1">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</head>
+  <body>
+           
+<div align="center">  
+<h2><font color="#cc0000"><u><big><b><big><big>Presentation of Scicos</big></big></b></big></u></font></h2>
+   
+<h2>    </h2>
+  </div>
+      
+<center>   
+<h2> <b><font color="#ff0000">Scicos</font>: a dynamic systems modeler and
+ simulator</b></h2>
+</center>
+<h3 align="center"><big><font color="#009900"><a
+ href="../index.html">www.scicos.org</a></font></big></h3>
+<br>
+<center><br>
+  </center>
+      
+<h3> Scicos is a <a href="http://www.scilab.org">Scilab</a> toolbox  included
+in the Scilab Package.&nbsp; Written in Fortran, C and Scilab language,  it
+comes with complete source code. Scicos provides many functionalities available
+in <i>Simulink</i> and <i>SystemBuild</i>.</h3>
+<h3 align="center"><font color="#009900">Scicos is free software.</font></h3>
+<br>
+<br>
+<br>
+<h1>Scilab includes<br>
+</h1>
+           
+<ul>
+        <li><big><font color="#ff0000"><b>Graphical Editor</b></font>: &nbsp;Scicos
+   provides a hierarchical graphical editor for the construction of models
+ of  &nbsp;dynamical systems using block diagrams. A number of predefined
+blocks  are also provided in various palettes. New blocks can be defined
+by the user  in C, Fortran or Scilab.</big></li>
+        <li><big><font color="#ff0000"><b>Compiler</b></font>: &nbsp;Scicos 
+ compiler  uses the model description, usually compiled by the Scicos editor, 
+ to construct  scheduling tables which can then be used by the simulator and
+ the code generation  function.</big></li>
+        <li><big><font color="#ff0000"><b>Simulator</b></font>: Scicos simulator
+   uses the scheduling tables and other information provided by the compiler
+   to run simulations. The simulator is of hybrid nature in that it has to
+ deal  with discrete and continuous time systems, and events. For the continuous
+   time part, it uses &nbsp;the ODE solver <b>LSODAR</b> or the DAE solver
+     <b>DASKR</b>  &nbsp;depending on the nature of the continuous time system
+  considered.</big></li>
+        <li><big><font color="#ff0000"><b>Code generator</b></font>: Scicos 
+ can  generate C code for realizing the behavior of some subsystems. These 
+ subsystems  should not include continuous time components.</big></li>
+           
+</ul>
+      <br>
+           
+<h1>Scicos and Scilab</h1>
+     <big><b>Scicos</b> is a <b>Scilab</b> toolbox and runs in the Scilab 
+environment. Having   access to Scilab functions when designing simulation 
+models is of great importance.<br>
+     <br>
+     </big>     
+<ol>
+       <li><big>&nbsp;<b>Scicos</b> user often needs to use Scilab functions 
+such as  those dedicated to filter design for signal processing or controller
+ design  in the construction of&nbsp; simulation models.</big></li>
+       <li><big>Scilab programming language can be used for batch processing
+  of multiple simulation tasks, and more generally, models designed by <b>Scicos 
+  </b>can be used as functions in Scilab.</big></li>
+       <li><big>Scilab graphical facilities can be used for post processing 
+ simulation  results.</big></li>
+         
+</ol>
+     <big>But the integration of <b>Scicos</b> and Scilab goes beyond that. 
+<b>Scicos  editor</b>  is entirely written in Scilab language, this provides 
+many <b>advantages</b>:</big>      
+<ul>
+       <li><big><b>Editor</b> is easily customizable: adding menus and functionalities, 
+  changing the behavior,...</big></li>
+       <li><big>Flexibility in designing shape and icons of blocks and links
+  (standard Scilab graphics)</big></li>
+       <li><big>Ease of development and debugging</big></li>
+       <li><big><b>Scicos</b> ported to new platform when Scilab is ported</big></li>
+       <li><big><b>Scicos</b> model data structure is a Scilab structure
+and is updated   using Scilab functions: easy to define interaction with
+blocks.</big></li>
+         
+</ul>
+     <big>There are <b>disadvantages</b>: <br>
+     </big>     
+<ul>
+       <li>S<big>peed. Scilab is an interpreted language and for very large 
+ models,  some functions of the editor may be slow</big></li>
+       <li><big>Limited GUI capabilities.<br>
+         </big></li>
+         
+</ul>
+     <big><br>
+     </big>     
+<h1>Scicos Formalism</h1>
+     <big><b>Scicos</b> provides an environment for designing reactive systems. 
+<b>Scicos</b>   models are designed using a <b>block diagram editor</b>, but
+an underlying language   exists providing a well defined formalism. <br>
+     <br>
+     This formalism is very simple because it deals exclusively with the
+reactive   part of the design; it does not provide a complete programming
+language.  The blocks are considered as atoms in <b>Scicos</b>; <b>Scicos
+simulator </b>considers them almost as black boxes. It knows some of their
+properties but not the underlying code.<br>
+     <br>
+     The code realizing the behavior of a block (called the <b>simulation 
+function</b>)   can be written &nbsp;in <b>C</b>, <b>Fortran</b> or <b>Scilab</b>. 
+<br>
+     <br>
+     In <b>Scicos formalism</b>, the execution of simulation functions are 
+considered , instantaneous so&nbsp; <b>Scicos</b> can be considered a <b>Synchronous 
+language</b> or  more specifically an extension of it to handle continuous 
+time systems. The existence of a unique <b>universal time</b> is assumed in
+the formalism.<br>
+     <br>
+     </big>     
+<h3>Scicos Block</h3>
+     <big>A <b>Scicos block</b> can have <font color="#3333ff">two types
+of &nbsp;inputs and outputs</font>:<br>
+     </big>     
+<ul>
+       <li><big><font color="#3333ff">regular inputs</font> (usually placed 
+on the sides)</big></li>
+       <li><big><font color="#3333ff">regular outputs</font> (also on the 
+sides)</big></li>
+       <li><big><font color="#3333ff">activation inputs</font> (usually on 
+top)</big></li>
+       <li><big><font color="#3333ff">activation outputs</font> (usually
+at the bottom)</big></li>
+         
+</ul>
+     <big><font color="#3333ff"><b>Regular inputs and outputs</b></font>
+are used to communicate data from block  to block through <b>regular links</b>. 
+Activation inputs and outputs are connected   by <b>activation links</b> which
+transmit control information (activation).<br>
+     </big><br>
+         
+<h3>Example</h3>
+    <big> Consider the following example which displays a random sequence 
+and  its delayed version on a multiscope.</big><br>
+     <big><br>
+     </big>     
+<div align="center"><big><img src="fig1.gif" alt="Scicos diagram 1"
+ width="608" height="428">
+     </big><br>
+     <br>
+         
+<div align="left"><big>There are four blocks here:<br>
+    </big>     
+<ul>
+      <big>   </big><li><big><b>random generator</b>: at each activation, 
+a new random  number is placed on its sole regular output</big></li>
+      <big>   </big><li><big><b>1/z</b>: just a memory, at activation, the 
+internal  state is copied to the regular output and then the input is copied 
+into state</big></li>
+      <big>   </big><li><big><b>MScope</b>: Scilab graphics window emulating 
+a multidisplay  scope</big></li>
+      <big>   </big><li><big><b>Delay</b>: when activated, this blocks programs 
+an  activation output for some later time (here 3). An activation event is 
+originally  programmed at time 0 on its activation output port.</big></li>
+      <big> </big>    
+</ul>
+    <big> The diagram contains only one source of activation signal (the
+output   of Delay). So all the blocks are synchronized and are activated
+simultaneously.</big>   <big>This includes the MScope which is just a simple
+block and its activation   implies reading the values on the inputs, placing
+them in a buffer and displaying.   </big><br>
+     <br>
+         
+<h3>Simulation result</h3>
+         
+<div align="center"><img src="fig2.gif" alt="simulation result"
+ width="618" height="497">
+     <br>
+     </div>
+     <br>
+     </div>
+     </div>
+     <big><br>
+    Note that the first plot is a delayed version of the second plot; the 
+delay  is 3 units of time. <br>
+    <br>
+    </big>    
+<h3>Multifrequency activation</h3>
+    <br>
+    <big>An <b>activation clock</b> is simply an event delay with output
+fed back to  its input. This generates a sequence of regularly spaced in
+time activation  events. A <b>multifrequency activation clock</b> can be
+similarly constructed. For  that, we use an event delay block with two output
+activation ports. The delayed  activation is programmed once on one port
+then n-1 times on the other. n is a block parameter. See the following example:<br>
+    </big><br>
+       
+<div align="center"><img src="fig3.gif" alt="Schema2" width="608"
+ height="428">
+    <br>
+       
+<div align="left"><br>
+    <big>The <font color="#ff0000"><b>red addition</b></font> on activation 
+signals represents the <b>union of activation  times</b>. &nbsp;The <b>M.-freq-clock 
+</b>&nbsp;block here has a delay of three and the parameter n is also set 
+to 3. Thus this block, when activated, programs an event on its left output 
+port for, for 3 units of time later. It does it again when reactivated. But 
+the next time, it programs it on the right output port and the whole process 
+starts aver again (this behavior is achieved using an internal state which 
+starts from 1 and it is incremented at each activation until it hits n when 
+it is set back to zero). By feeding back all the delayed events into the input
+activation port of this block, we end up with a <b>multifrequency activation 
+clock</b>: the sum (union) of the two delayed activation signals is a regularly 
+spaced in time sequence of events (with period 3), and the right output of 
+the block generates also a regularly spaced in time sequence of events but 
+with period equal to 9.<br>
+   <br>
+   </big>   
+<div align="center"><big><img src="fig4.gif" alt="simu2" width="618"
+ height="497">
+   </big><br>
+   </div>
+   <big> <br>
+    This example does not represent a synchronous system because there are
+ <font color="#3333ff">two  sources of activation signals</font>. Sources 
+of activation signals are considered  asynchronous and an asynchronous diagram 
+present in general non deterministic  behavior. In this particular example 
+however there is no nondeterminism possible  as long as the delay in the
+</big><big>M.-freq-clock &nbsp;block</big> <big>is  strictly positive. Note
+that the two activation signals used for activating  other blocks are synchronous.</big>
+<big>In particular the signal activating  the 1/z block is a subsample of
+the signal activating the random generator  and the MScope blocks. </big><br>
+    </div>
+    </div>
+    <big><br>
+    </big>    
+<h3>Subsmapling</h3>
+    <big>There are two conditional blocks in <b>Scicos</b> which implement 
+conditioning.  Even though they are presented and used as blocks in the editor, 
+strictly  speaking they are not <b>Scicos</b> blocks. They have no corresponding 
+simulation  functions and they are the only "blocks" that generate output 
+activation signals synchronized with their input activation signals. The activation
+outputs of these block do not constitute independent and asynchronous sources
+of activation.<br>
+    <br>
+    The two blocks should be compared&nbsp; to the <b>If-Then-Else</b> and<b> 
+Switch</b> statements  in C, but of course the context here is very different.<br>
+    <br>
+    The multifrequency behavior seen in the previous example can be achieved
+  in a purely synchronous context using subsampling. In the following example,
+  this point is illustrated. To make the example more interesting, the subsampling
+  is not done based on a fixed frequency but conditioned. In particular,
+the   activation for the 1/z block is generated only when the output of the
+random   generator is positive. <br>
+    <br>
+    </big>    
+<div align="center"><big><img src="fig5.gif" alt="schema3" width="608"
+ height="428">
+    </big><br>
+    <br>
+       
+<div align="left"><big>The simulation result given below illustrates exactly 
+ what the system does.<br>
+   </big> <br>
+    <br>
+       
+<div align="center"><img src="fig6.gif" alt="simu3" width="618"
+ height="497">
+    <br>
+    </div>
+    </div>
+    </div>
+       
+<h4><big>&nbsp;</big></h4>
+    <big>This diagram is synchronous because it contains only one source
+of  activation signal. Note that the <b>If-Then-Else</b> "block" is not a
+block as far  as <b>Scicos</b> is concerned. It is represented as a block
+in the editor for convenience.  The two activation outputs of this block
+are mutually exclusive and their  sum (union of activation times) equals
+its input activation. In a sense, this block redirects the activation it
+receives in one or the other direction;  it does not consume it as a Scicos
+block would.<br>
+   </big><br>
+   <br>
+      <br>
+         
+<h1>Event Driven vs Data Flow</h1>
+   <big>  Strictly speaking <b>Scicos</b> provides an <b>event driven environment</b>. 
+This  means the activation of each block is explicitly determined by an activation
+ signal.&nbsp; However, through the <b>inheritance  mechanism</b>, <b>Scicos</b>
+provides  to some extent a data flow<b> behavior</b> as well. <br>
+   <br>
+   </big>   
+<h3>Inheritance<br>
+   </h3>
+   <big><br>
+   Consider the following example.<br>
+   <br>
+   </big>     
+<div align="center"><img src="fig7.gif" alt="inheritance" width="608"
+ height="428">
+   <br>
+   </div>
+     <br>
+    <big>Here that unlike previous examples, we have blocks which do not
+have  activation input ports. So how are they activated? The answer is: by
+inheritance.  A block with no activation input port (and not always active,
+we shall see  that later) inherits its activation through its regular inputs.
+The activation  associated with a regular signal is the activation times
+of the block which  has generated the signal. In this example we have only
+one source of activation,  the <b>Event Clock</b> (Event Clock is not a block
+but a super block which  includes a Delay block with a feedback as seen before).
+The <b>Cos</b> block<b>  </b>inherits its activation from its regular input
+signal generated by the  <b>Square Wave Generator</b> block. This latter
+is activated by the activation  signal from the </big><big><b>Event Clock</b>,
+so due to the inheritance mechanism, we have that the </big><big><b>Cos</b>
+block<b> </b></big>i<big>s also activated by this activation signal.</big>
+<big>In fact we would have exactly the same model if </big><big>the <b>Cos</b>
+block had an activation input port and </big><big>the output of the <big><small><b>Event
+Clock</b></small> </big>was connected to it.</big><br>
+   <br>
+   <big>The <b>Summation</b> and <b>Scope</b> blocks are also activated by
+ inheritance. In fact, the <b>1/z</b> block would also function the same
+way  if it did not have an activation input port.&nbsp; But if it does and
+it is not connected, the block remains inactive (no inheritance).<br>
+   </big><br>
+   <br>
+     
+<h3>Inheritance and multifrequency</h3>
+   <br>
+   <big>The inheritance mechanism is pretty simple to understand when a single 
+ activation exists in the model. With the presence of subsampling or in asynchronous 
+ cases, the inheritance still works following specific rules. <br>
+   <br>
+   Let us start by noting that blocks in <b>Scicos </b>may have more than 
+one input  activation ports. <br>
+   </big><br>
+   <br>
+     
+<div align="center"><img src="fig9.gif" alt="multi-input" width="608"
+ height="579">
+   <br>
+   <br>
+     
+<div align="left"><big>The block <b>Selector</b> has two input activation 
+ ports. The block is activated by both activation signals. There are three 
+ activation scenarios possible for a block with two activation input ports:<br>
+   </big>   
+<ul>
+     <li><big>block is activated through its first activation input port</big></li>
+     <li><big>block is activated through its second activation input port</big></li>
+     <li><big>block is activated through both ports.</big></li>
+     
+</ul>
+   <big>The block knows by which way is has been activated. <b>Selector</b> 
+ uses this information to place on its output the first or the second input 
+ depending on the port through which it has been activated. In this case, 
+the last scenario does not occur&nbsp; because activation signals out of the
+If-Then-Else block are mutually exclusive. <br>
+   <br>
+   It is now easy to see what the diagram does. The output of the <b>Selector</b> 
+ is the random signal generated by <b>Random Generator</b> block as long as
+ the signal is negative or zero. If it is positive,&nbsp; the output of the
+ <b>Selector</b> is 1. Here is the simulation result.</big><br>
+   </div>
+   </div>
+   <br>
+     
+<div align="center"><img src="fig10.gif" alt="sim" width="621"
+ height="500">
+   <br>
+   </div>
+   <br>
+   <big>Note on this example the presence of the block <b>Constant </b>(=1).
+ This block is not activated and it clearly cannot inherit any activation
+(absence of input); it is not declared <b>always active</b> either (more
+on the property of <b>always active</b>, later). Such blocks can only generate
+constant outputs because they are "activated" only once at the initial time
+(and possible reinitialisation in a special case discussed later).<br>
+  </big> <br>
+   <big>Going back to the problem of inheritance consider the following example.</big><br>
+  <br>
+   
+<div align="center"><img src="fig11.gif" alt="schema6" width="608"
+ height="579">
+  <br>
+  </div>
+   <br>
+  <big>The parameters of &nbsp;the <b>M.-freq-clock</b> block are chosen
+such  that every 3 units of time it is activated once, and its activation
+goes once to the block realizing the discrete linear system and twice to
+<b>1/z </b>block. The parameters of the linear system are:</big><br>
+  <br>
+   
+<div align="center"><img src="fig11b.gif" alt="gui" width="301"
+ height="341">
+  <br>
+  </div>
+   <br>
+   <br>
+  <big>In this example the <b>Summation</b> and the <b>Scope</b> blocks all
+ work by inheritance. The <b>Scope</b> blocks on top and at the bottom inherit
+ clearly from the linear system and <b>1/z</b> blocks. In such simple cases,
+ this means that an activation input port is added to the block which inherits
+ (in this case <b>Scope</b>) and its is &nbsp;connected to the same activation
+ source which is activating the block generating its regular input (linear
+ system for the first <b>Scope</b> and <b>1/z </b>for the second). The case
+ of the <b>Summation</b> block is a bit more complicated; it inherits from
+ two input signals. In this case, the inheritance mechanism creates two input
+ activation ports for the block and connect them according to the sources
+of the regular inputs. &nbsp;The way Scicos handles the inheritance in this
+case can be seen in the following diagram which is completely equivalent
+to the original diagram but where all the activations are explicit.</big><br>
+  <br>
+   
+<div align="center"><img src="fig11c.gif" alt="no_inh" width="534"
+ height="541">
+  <br>
+  <big><br>
+  </big>  
+<div align="left"><big>The <b>Summation</b> block does not use the information
+ available to him as to through which port&nbsp; it has been activated (it
+ could have).&nbsp; Every time it is activated, it simply performs a sum
+(actually  here a subtraction). It is activated every time the linear system
+block or  <big><b><small>1/z</small> </b></big>is activated --its activation
+corresponds  to the sum of the activations of these two blocks. This of course
+makes sense  because the times where the sum operation should be performed
+corresponds  to the union of times when its inputs may change. This in fact
+is the underlying  justification for inheritance.<br>
+  <br>
+  The last <b>Scope</b> inherits from the <b>Summation</b>. It has only one
+ regular input port, so inheritance mechanism creates a single input activation
+ port. This port receives the activations of the <b>Summation</b> block,
+i.e.,  the sum of the activations received on its two input activation ports.<br>
+  <br>
+  The simulation result illustrates how the scopes are activated due to the
+ inheritance mechanism.<br>
+  </big><br>
+   
+<div align="center"><img src="fig12a.gif" alt="a" width="279"
+ height="258">
+  <img src="fig12b.gif" alt="b" width="277" height="259">
+  <img src="fig12c.gif" alt="c" width="280" height="259">
+  <br>
+  <br>
+  <br>
+   
+<div align="left"><br>
+   
+<h1>Continuous time and always active</h1>
+  <br>
+  A<big> block can be declared <b>always active</b>. This means in particular 
+that the block is a <b>continuous-time block</b>, i.e., its outputs and state 
+can vary continuously. Normally, always active property should be designated 
+by an activation signal received on an activation input port if we are to 
+be consistent with <b>Scicos</b> formalism, however, to avoid useless complexity 
+at the level of the editor, this property is simply specified as a <b>block 
+property</b>. <br>
+  <br>
+  There are a number of blocks in Scicos palettes which are always active.
+ These blocks can be used with other blocks to construct hybrid diagrams.<br>
+  </big><br>
+   
+<div align="center"><img src="fig15.gif" alt="cont" width="534"
+ height="541">
+  <br>
+  </div>
+  <br>
+  </div>
+  <br>
+   
+<div align="left"><big>In this example the <b>Sinusoid Generator</b> and
+the integrator block <b>1/s </b>have the always active property (not visible
+on the diagram, it is an internal property). The <b>Abs</b> block inherits
+this property. If <b>1/s</b> did not have the always active property, it
+would have inherited it and the result would have been the same. In most
+cases,&nbsp; an integrator without the always active property would work
+except in special situations for example when it is placed in front of a
+constant block. <br>
+  <br>
+  The <b>Event Clock</b> here is simply used to fix the pace at which the 
+<b>MScope </b>displays its input signals. The result is:<br>
+  <br>
+  </big>  
+<div align="center"><big><img src="fig16.gif" alt="const-sim"
+ width="618" height="497">
+  </big><br>
+  <br>
+  <br>
+   
+<div align="left"><big>Note that &nbsp;the output of the continuous time
+block <b>1/s </b>is connected directly to the input of the event driven block
+<b>MScope</b>. The value taken by the latter is simply the sampled value
+of the continuous time signal.<br>
+  </big><br>
+   
+<h3>Continuous time and subsampling</h3>
+ <big> Subsampling also works with continuous time signals.</big><br>
+  <br>
+  </div>
+  </div>
+  </div>
+  <img src="fig20.gif" alt="cont" width="534" height="541">
+ <br>
+ <br>
+ 
+<div align="left"><br>
+  </div>
+ </div>
+ 
+<div align="left"> </div>
+ </div>
+ 
+<div align="left"><big>In this example, we again compute the integral of the
+absolute value of sin(t). This is done by selecting sin(t) or -sin(t) depending
+on the sign of sin(t). <br>
+ <br>
+ The block S/H (Sample and hold) is not necessary here; the simulation result 
+would be the same without it. We have used it to illustrate an important point
+in relation with inheritance. Without it, the block Multiply would be active
+all the time (inheriting from Sinusoid Generator). But now, it inherits from
+the Else port if the If-Then_Else block, which means that it is only active
+when sin(t) is negative. Of course in this simple example, that is not<br>
+ so important. But if in place of the block Multiply we had a large number 
+of complex blocks, the economy would be significant.<br>
+ <br>
+ The simulation result shows the "inactivity" of Multiply when the result 
+is not needed.</big><br>
+ <br>
+ 
+<div align="center"><img src="fig21.gif" alt="conts" width="598"
+ height="497">
+  <br>
+ <br>
+ <br>
+ 
+<h3 align="left">Continuous discrete time interaction</h3>
+ <big><br>
+ </big> 
+<div align="left"><big>Continuous time operations and discrete-time event 
+dependent operations can interact in different ways. <br>
+ </big> 
+<ul>
+   <li><big>Continuous and discrete time signals can be inputs to the same 
+block. In fact fundamentally, there is no difference between a discrete time 
+signal and a continuous time signal. In fact a Scicos signal can have discrete 
+property over a period of time and later continuous property. This means that
+in <b>Scicos </b>we can perform operations (such as addition of) continuous 
+and discrete time signals.</big></li>
+   <li><big>Continuous time signals can <b>generate events </b>through <b>zero-crossing 
+blocks</b></big></li>
+   <li><big>Events can create <b>jumps in continuous time states</b></big></li>
+ 
+</ul>
+ <big>The following example shows some of the above points.</big><br>
+ <br>
+ 
+<div align="center"><img src="fig22.gif" alt="hyb" width="608"
+ height="552">
+ <br>
+ <br>
+ 
+<div align="left"><big>The blocks <b>-to+</b> and <b>+to-</b> &nbsp;are <b>zero-crossing 
+blocks</b> which generate events when their continuous time input signals 
+cross zero respectively with a positive and a negative slope. These events 
+are used here in the <b>Relay </b>block to change the input of the integrator 
+block <b>1/s</b>. The simulation result is given below.<br>
+<br>
+ </big> 
+<div align="center"><big><img src="fig23.gif" alt="hybs" width="618"
+ height="497">
+ </big><br>
+ <br>
+ 
+<div align="left"><br>
+ T<big>he following example shows how an event can be used to re-initialize 
+a continuous time state. This example correspond to a model of &nbsp;a hormone-releasing 
+hormone pulse generator proposed in:</big><br>
+ <font color="#33cc00">D. Brown <i>et al.</i>, "Modelling the Luteinizing 
+Hormone-Releasing Hormone Pulse Generator", <i>Neuroscience</i>, Vol 63, no
+3, 1994.<br>
+ Scicos diagram is courtesy of &nbsp;Fr&eacute;d&eacute;rique CLEMENT (INRIA 
+Rocquencourt).</font><br>
+ <br>
+ 
+<div align="center"><img src="fig30.gif" alt="clement" width="608"
+ height="552">
+ <br>
+ <br>
+ 
+<div align="left"><big>The <b>Jump linear system</b> block realizes a standard 
+continuous time system <i>x<b>'=Ax+Bu, y=Cx+Du,</b></i> where u is its first 
+regular input. When the block receives an event on its activation input port, 
+the continuous state of the block jumps and takes the value of the second 
+input of the block. <br>
+ <br>
+ The <b>Pulse generator</b> is a user block constructed interactively using 
+the block <b>scifunc</b> in the <b>Scilab </b>language. The scifunc block 
+is very useful for rapid prototyping however the content is interpreted during 
+simulation and thus can slow down the simulation. In this case, this block 
+is parameterized as follows:<br>
+<br>
+ </big> 
+<div align="center"><big><img src="fig35.gif" alt="d1" width="500"
+ height="538">
+ </big><br>
+ 
+<div align="left"><big>Note here that the parameters of the block are defined 
+<b>symbolically</b>. The actual values of <b><i>mu, </i></b><b><i>sigma...</i></b><b><i> 
+</i></b>are given in the <b>Context </b>of the diagram. The behavior of the 
+block is defined below.<br>
+ </big> 
+<blockquote><big><img src="fig33.gif" alt="d2" width="329" height="233">
+   <img src="fig34.gif" alt="d3" width="343" height="220">
+   </big><br>
+ </blockquote>
+ </div>
+ </div>
+ </div>
+ </div>
+ <br>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+ 
+<div align="left">N<big>ote that the size and the timing of the pulses are 
+obtained using the random number generator of Scilab, <b>grand</b>. T</big><big>he 
+output of the <b>Scope </b>is:</big><br>
+ 
+<div align="center"><img src="fig31.gif" alt="imp" width="618"
+ height="497">
+ <br>
+ 
+<div align="left"><br>
+ <big>The output of the MScope is (we do not elaborate on the continuous
+time model used here so the simulation result is simply given to show the
+type of system we are dealing with and illustrate its hybrid nature).<br>
+ </big> 
+<div align="center"><big><img src="fig32.gif" alt="hybd" width="618"
+ height="549">
+ </big><br>
+ </div>
+ </div>
+ </div>
+ <br>
+ <br>
+ </div>
+ </div>
+ </div>
+ </div>
+  <br>
+ <br>
+<br>
+</body>
+</html>

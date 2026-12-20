@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scicos FAQ</title>
+  <link rel="stylesheet" type="text/css" href="scicos.css">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+
+<body>
+  <nav id="topnav">
+    <a class="brand" href="index.html"><img src="img/F-carre.svg" alt="Scicos"></a>
+    <input type="checkbox" id="navtoggle" aria-label="Menu">
+    <label for="navtoggle" class="burger">&#9776;</label>
+    <div class="links">
+      <a href="downloads.html">Download</a>
+      <a href="history.html">History</a>
+      <a href="screenshots.html">Screenshots</a>
+      <a href="documentations.html" class="current" aria-current="page">Documentation</a>
+      <a href="reportbugs.html">Support</a>
+      <a href="scicosaddtools.html">Related projects</a>
+      <a href="newbook.html">Book</a>
+    </div>
+  </nav>
+
+
+<div id="mainFrame">
+<h1>Frequently asked questions about Scicos</h1>
+<p>This is a list of frequently asked questions (FAQ) for Scicos users.</p>
+
+<h3>General questions regarding the Software</h3>
+<ul>
+  <li><a href="#A1">What is Scicos?</a></li>
+  <li><a href="#A2">Who develops Scicos?</a></li>
+  <li><a href="#A3">Is Scicos free software?</a></li>
+  <li><a href="#A4">Does Scicos work on my computer?</a></li>
+  <li><a href="#A5">How do I install ScicosLab?</a></li>
+  <li><a href="#A6">What is the latest version of Scicos?</a></li>
+  <li><a href="#A7">Is there any documentation available on Scicos?</a></li>
+  <li><a href="#A8">Does Scicos assure backward compatibility?</a></li>
+  <li><a href="#A9">Can Scicos read diagrams made in other tools such as Dymola or Simulink?</a></li>
+</ul>
+<h3>Scicos Editor</h3>
+<ul>
+  <li><a href="#B1">The old Scicos editor had many limitations and its behavior was not similar to other graphical editors. Why was that?</a></li>
+  <li><a href="#B2">Has the stability of the Scicos editor been improved?</a></li>
+  <li><a href="#B3">What language is the Scicos editor programmed in?</a></li>
+  <li><a href="#B4">I have used Scicos in the past. The new editor seems to have changed a great deal in the latest version. Is there anything in particular that I should be aware of?</a></li>
+  <li><a href="#B5">While editing a Scicos diagram, I would like to use Scilab once in a while to do some computations or load a function for use in Scicos. Is this possible?</a></li>
+  <li><a href="#B7">Is there a way to avoid drawing connection links between blocks; this is particularly cumbersome when a link connects two blocks situated in two distant subsystems?</a></li>
+  <li><a href="#B8">How do I export the picture of a Scicos diagram for inclusion in a Latex or Word document?</a></li>
+  <li><a href="#B9">The widget to pick a file for the Open and SaveAs operations under Windows is no longer the standard Windows widget, why? How do I open a file on a device or on another disk?</a></li>
+  <li><a href="#B10">The keyboard shortcuts do not always function under Xwindow. Why?</a></li>
+</ul>
+<h3>Scicos Compiler and Formalism</h3>
+<ul>
+  <li><a href="#C1">Has the compiler been improved in Scicos 4.2?</a></li>
+  <li><a href="#C2">Is it possible to construct a new block in Scicos?</a></li>
+  <li><a href="#C3">I have written many Simulink S-Functions, is it easy to adapt them for use in Scicos?</a></li>
+  <li><a href="#C4">Scicos diagrams mix implicit Modelica based blocks with standard explicit C/Scilab based blocks. How does the compiler handle this co-existence?</a></li>
+  <li><a href="#C5">For very large diagrams containing sub-sampling operations, the compilation time can become long. Is there a problem with the algorithm used in the Scicos compiler?</a></li>
+  <li><a href="#C6">Having explicit control over activation signals in Scicos is a very nice feature for specifying, without ambiguity, the synchronous and asynchronous behaviors of the model. But sometimes, specially when all the discrete-time clocks are synchronous, it is more convenient to just give the frequency and the phase of each clock and let the system take care of synchronization. Is this possible in Scicos?</a></li>
+  <li><a href="#C7">What does the compiler take as input and what does it generate?</a></li>
+  <li><a href="#C8">In some situations, the compilation takes a lot less time than others, why?</a></li>
+</ul>
+<h3>Scicos Simulator</h3>
+<ul>
+  <li><a href="#D1">What numerical solvers are used in Scicos?</a></li>
+  <li><a href="#D2">Is it possible to interface additional numerical solvers with Scicos simulator?</a></li>
+  <li><a href="#D3">At the end of a simulation, scope contents are erased for a short period of time and redrawn. Why? This was not happening in older versions of Scicos.</a></li>
+  <li><a href="#D4">Is it possible to make the final simulation time depend on a formal parameter (a parameter defined in the context of the diagram)?</a></li>
+</ul>
+<h3>Scicos Code Generator</h3>
+<ul>
+  <li><a href="#E1">What is the code generator?</a></li>
+  <li><a href="#E2">Can code generation be used for any Super Block?</a></li>
+  <li><a href="#E3">Can Scicos generate standalone code for any Super Block?</a></li>
+</ul>
+<h3>Modelica extension</h3>
+<ul>
+  <li><a href="#F1">When is the Modelica compiler used in Scicos?</a></li>
+  <li><a href="#F2">Which Modelica compiler is used in Scicos?</a></li>
+  <li><a href="#F3">I cannot run models with Modelica components, I get an error message about "nmake" not being available. Why?</a></li>
+  <li><a href="#F4">I have a Modelica code describing the dynamics of a block, what is the easiest way to use it in Scicos? Can I avoid writing an interfacing function?</a></li>
+</ul>
+
+<h2>General questions regarding the Software</h2>
+<div class="qa" id="A1">
+  <p class="q">What is Scicos?</p>
+  <p class="a">Scicos is a modeling, simulation and code generation tool for hybrid dynamical systems. In many respects, Scicos is similar to programs such as Matlab/Simulink, SystemBuild and Dymola. Scicos is a ScicosLab toolbox.</p>
+</div>
+<div class="qa" id="A2">
+  <p class="q">Who develops Scicos?</p>
+  <p class="a">Scicos is developed by the Scicos Team under the direction of its creator Ramine Nikoukhah. The Scicos team is part of the Metalau Research Project at INRIA in France. But Scicos, as a free software, also benefits from contributions from all over the world.</p>
+</div>
+<div class="qa" id="A3">
+  <p class="q">Is Scicos free software?</p>
+  <p class="a">Scicos 4.2 and 4.2.1 were distributed under both the Scilab 4 license and GPL in order to be included in both Scilab 4 and Scilab 5. Scicos 4.4 is only made available in ScicosLab, a fork of Scilab 4, so Scicos 4.4 is only distributed under the Scilab 4 license. Under this license, Scicos can be used freely in commercial and non-commercial applications as long as a modified version is not distributed under a different license. See the license.txt file included in the package for more details.</p>
+</div>
+<div class="qa" id="A4">
+  <p class="q">Does Scicos work on my computer?</p>
+  <p class="a">ScicosLab runs on Windows and most Linux and Mac operating systems.</p>
+</div>
+<div class="qa" id="A5">
+  <p class="q">How do I install ScicosLab?</p>
+  <p class="a">Download the latest release of Scilab from <a href="http://www.scicoslab.org">http://www.scicoslab.org</a> and visit regularly our web site <a href="index.html">http://www.scicos.org</a> for unstable releases.</p>
+</div>
+<div class="qa" id="A6">
+  <p class="q">What is the latest version of Scicos?</p>
+  <p class="a">Scicos 4.4 is the latest version. This version is distributed with ScicosLab 4.4.</p>
+</div>
+<div class="qa" id="A7">
+  <p class="q">Is there any documentation available on Scicos?</p>
+  <p class="a">Yes, the software itself is well documented and more information can be found on <a href="index.html">http://www.scicos.org</a>.</p>
+</div>
+<div class="qa" id="A8">
+  <p class="q">Does Scicos assure backward compatibility?</p>
+  <p class="a">Yes, when loading an old diagram, Scicos translates it into the new format. The incremental translation mechanism allows you to load even very old Scicos diagrams but the translation time can be long. Make sure you save the diagram after translation to avoid having to go through the translation process again.</p>
+</div>
+<div class="qa" id="A9">
+  <p class="q">Can Scicos read diagrams made in other tools such as Dymola or Simulink?</p>
+  <p class="a">No. The current version of Scicos contains a very basic Modelica compiler. This means that only very simple models constructed in Dymola can be read in Scicos. The work is in progress however to develop a full Modelica compiler leading to full compatibility with Dymola and other tools based on Modelica. As for Simulink, even though Scicos can be used to construct most diagrams modeled in Simulink in a very similar fashion, the underlying formalism of Scicos is different. Scicos is inspired by synchronous languages such as Signal and in particular their extension to continuous-time dynamics. It is perceivable to have at some point inter-operability between Scicos and Simulink, but no such a project is currently considered by the Scicos team.</p>
+</div>
+<h2>Scicos Editor</h2>
+<div class="qa" id="B1">
+  <p class="q">The old Scicos editor had many limitations and its behavior was not similar to other graphical editors. Why was that?</p>
+  <p class="a">For a long time, no work had been done to improve the Scicos editor. But a lot of effort has been put into this editor recently, making the latest version of the Scicos editor comparable to that of similar tools. There are of course some limitations stemming from Scilab graphics limitations and bugs. A simple mouse press for example is not detected immediately in Scilab; a timer is used systematically for detecting potential double-clicks. This slows down a bit the system's response (this problem does not exist on the Scilab GTK version). A number of important events are simply not detected by Scilab, such as window resizing or window iconification. Some events are lost when switching windows and some captured erroneously. Finally some important functionalities such as inhibiting a window closure is not present. We have written a lot of code to (hopefully successfully) circumvent these problems.</p>
+</div>
+<div class="qa" id="B2">
+  <p class="q">Has the stability of the Scicos editor been improved?</p>
+  <p class="a">Yes. All the menu calls are now protected via the usage of Scilab exec functions with 'errcatch' option. Unfortunately these Scilab functions are fragile (bugs reported but not corrected yet), that is why their protection is not 100% effective. To get around this problem, we have added additional layers of protection, which overall should provide a lot of stability. Just beware of the menu "icon_editor". This functionality has not been fully tested and may crash Scilab. If you want to use it, it is recommended to save a copy of your diagram beforehand.</p>
+</div>
+<div class="qa" id="B3">
+  <p class="q">What language is the Scicos editor programmed in?</p>
+  <p class="a">Except for some GUIs written in TCL/TK, the Scicos editor is written entirely in Scilab language. The editor windows are standard Scilab graphical windows and diagrams are drawn using scilab's new graphics library instructions. Using Scilab as a programming language may seem an odd choice however it provides a flexible environment for developing new functionalities in Scicos. The limitations are mainly the absence of structures in the Scilab language (contrary to what its name suggests, a "list" in Scilab is just a record). This slows down the manipulation and in particular the compilation of very large diagrams. However for most applications, this is not an issue.</p>
+</div>
+<div class="qa" id="B4">
+  <p class="q">I have used Scicos in the past. The new editor seems to have changed a great deal in the latest version. Is there anything in particular that I should be aware of?</p>
+  <p class="a">The behavior of the new Scicos editor has pretty much the standard Windows look and feel now. We have tried to keep the old functionalities as much as possible, but there are a few points you should look for. <br> &nbsp; - In the old editor, to start a link off another link (i.e. to create a split) a simple click on the split point was used. In the new editor a click is used to select an object (in this case the link), to create a split you should double-click on the split point, or as in the old editor, use a keyboard shortcut (the default is "l").<br> &nbsp; - In the old editor, only one editor window was active at a time. In the new editor, multiple windows containing different subsystems of the model can be simultaneously open and active. However, when copying a block from a palette using drag and drop, the block can only be placed in the subsystem window having the focus. This limitation will be lifted in the future. Note that it can be placed anywhere with the copy and paste operation.<br> &nbsp; - The Navigator function has been replaced with the Browser.<br> &nbsp; - The Save As Interfacing function is maintained, however the new editor proposes a more powerful mechanism for creating new Interfacing Functions. See the Masking operation.<br> &nbsp; - If you run out of space when constructing your model, you can increase the size of the canvas by doing a Replot (default keyboard shortcut is "r"). If you don't want a bigger space but smaller blocks, try ZoomIn (shortcut "-"). And don't forget, you can use hierarchy (Super Blocks) to avoid diagrams with too many blocks.<br> &nbsp; - You should remove the files .scicos_pal and .scicos_short if they have been created by the old Scicos editor. Scicos will create new ones if needed.</p>
+</div>
+<div class="qa" id="B5">
+  <p class="q">While editing a Scicos diagram, I would like to use Scilab once in a while to do some computations or load a function for use in Scicos. Is this possible?</p>
+  <p class="a">In the old editor the only way to activate Scilab prompt was using the "Calc" menu. This menu activates Scilab shell in the debug level. Scilab computations can be preformed there but the results, along with any loaded functions, would be lost upon returning to Scicos. In the new editor, it is possible to go back and forth between Scilab and Scicos. In Scicos, simply use the "Activate Scilab Window" menu. To return to Scicos, simply click on any Scicos window (or simply type "scicos;" on Scilab prompt). Note that this feature is particularly useful for taking advantage of the "From/To Workspace" blocks.</p>
+</div>
+<div class="qa" id="B7">
+  <p class="q">Is there a way to avoid drawing connection links between blocks; this is particularly cumbersome when a link connects two blocks situated in two distant subsystems?</p>
+  <p class="a">Yes, you can use "From" and "Goto" blocks.</p>
+</div>
+<div class="qa" id="B8">
+  <p class="q">How do I export the picture of a Scicos diagram for inclusion in a Latex or Word document?</p>
+  <p class="a">You can directly export any Scicos diagram in PostScript format, but you can also export it to a standard Scilab graphics window and export it from there in various formats supported by Scilab.</p>
+</div>
+<div class="qa" id="B9">
+  <p class="q">The widget to pick a file for the Open and SaveAs operations under Windows is no longer the standard Windows widget, why? How do I open a file on a device or on another disk?</p>
+  <p class="a">Scilab function xgetfile and tk_savefile crash Scilab under Windows. This happens rarely but if it does, the user would lose his/her Scicos diagram. That is why we have decided to use a less convivial tk widget instead. To switch to a device, say D, simply type in "D:" followed by carriage return.</p>
+</div>
+<div class="qa" id="B10">
+  <p class="q">The keyboard shortcuts do not always function under Xwindow. Why?</p>
+  <p class="a">This is an old Scilab bug: when the Num_lock is engaged, the keyboard events are not captured by Scilab. Disengage the Num_lock or compile Scilab with the gtk2 option.</p>
+</div>
+<h2>Scicos Compiler and Formalism</h2>
+<div class="qa" id="C1">
+  <p class="q">Has the compiler been improved in Scicos 4.2?</p>
+  <p class="a">Besides being able to handle very general data types (various integer data types, matrices, complex type), the main compiler routine, responsible for the computation of the scheduling tables, has been re-written.</p>
+</div>
+<div class="qa" id="C2">
+  <p class="q">Is it possible to construct a new block in Scicos?</p>
+  <p class="a">Of course. A new block can be a masked sub-model, or can be written completely from scratch in C or in Scilab language. With some limitations, a new block can also be constructed using Modelica language.</p>
+</div>
+<div class="qa" id="C3">
+  <p class="q">I have written many Simulink S-Functions, is it easy to adapt them for use in Scicos?</p>
+  <p class="a">Yes. In most cases an S-Function, with little changes, can be used as the simulation function of a new Scicos block.</p>
+</div>
+<div class="qa" id="C4">
+  <p class="q">Scicos diagrams mix implicit Modelica based blocks with standard explicit C/Scilab based blocks. How does the compiler handle this co-existence?</p>
+  <p class="a">If the model contains implicit (Modelica based) blocks, Scicos puts them together and generates a single Modelica program. The built-in Modelica compiler then generates a C code, which is compiled and linked with Scicos. This code becomes the simulation function of a new Scicos block replacing all the implicit blocks. From there on, the compilation proceeds just as for any standard Scicos diagram. All of these steps are of course completely transparent for the user.</p>
+</div>
+<div class="qa" id="C5">
+  <p class="q">For very large diagrams containing sub-sampling operations, the compilation time can become long. Is there a problem with the algorithm used in the Scicos compiler?</p>
+  <p class="a">The problem is not the algorithm. The algorithm is written for the large part in Scilab. The compilation time can be drastically reduced if the algorithm is coded in C. This will be considered if the compilation time becomes a real issue.</p>
+</div>
+<div class="qa" id="C6">
+  <p class="q">Having explicit control over activation signals in Scicos is a very nice feature for specifying, without ambiguity, the synchronous and asynchronous behaviors of the model. But sometimes, specially when all the discrete-time clocks are synchronous, it is more convenient to just give the frequency and the phase of each clock and let the system take care of synchronization. Is this possible in Scicos?</p>
+  <p class="a">Yes, see SampleClock blocks introduced in Scicos 4.2.</p>
+</div>
+<div class="qa" id="C7">
+  <p class="q">What does the compiler take as input and what does it generate?</p>
+  <p class="a">The Scilab structure "scs_m" contains a full description of the diagram. The compiler takes this structure and generates another Scilab structure "%cpr" that contains the scheduling tables and other information needed by the simulator.</p>
+</div>
+<div class="qa" id="C8">
+  <p class="q">In some situations, the compilation takes a lot less time than others, why?</p>
+  <p class="a">There are different levels of compilation in Scicos. Depending on the type of change made in the diagram, Scicos can initiate a full compilation or choose among different levels of partial recompilation options. Note also that if a diagram is saved in ".cos" format after being compiled, the compilation result "%cpr" is also saved. So upon re_opening, no compilation is needed.</p>
+</div>
+<h2>Scicos Simulator</h2>
+<div class="qa" id="D1">
+  <p class="q">What numerical solvers are used in Scicos?</p>
+  <p class="a">Up to version 4.2, Scicos has used LSODAR and DASKR. But now it uses the SUNDIALS solvers CVODE and IDA.</p>
+</div>
+<div class="qa" id="D2">
+  <p class="q">Is it possible to interface additional numerical solvers with Scicos simulator?</p>
+  <p class="a">It is possible but it is not easy. The numerical solver must have proper zero-crossing mechanisms. It is not recommended to undertake such a work without collaboration with the Scicos team.</p>
+</div>
+<div class="qa" id="D3">
+  <p class="q">At the end of a simulation, scope contents are erased for a short period of time and redrawn. Why? This was not happening in older versions of Scicos.</p>
+  <p class="a">Since version 4.2, Scicos uses the new Scilab graphics library. At the end of the simulation, the segments drawn during the simulation are replaced with a single polyline for each curve. This way, the curve can conveniently be edited with Scilab's graphical editor.</p>
+</div>
+<div class="qa" id="D4">
+  <p class="q">Is it possible to make the final simulation time depend on a formal parameter (a parameter defined in the context of the diagram)?</p>
+  <p class="a">Yes, you can use the END block (Others Palette). Note that this block is different from the PAUSE block in that END really ends the simulation whereas PAUSE merely stops the simulation, which can subsequently be continued.</p>
+</div>
+<h2>Scicos Code Generator</h2>
+<div class="qa" id="E1">
+  <p class="q">What is the code generator?</p>
+  <p class="a">The code generator is a Scicos functionality that generates a C code from the content of a Super Block. The C code is used as the simulation function of a new basic block which replaces automatically the Super Block for validating the correctness of the generated code. The necessary supporting files are also generated so that the code can be used as a standalone application. The code generator functions both under Windows and Linux/Unix operating systems.</p>
+</div>
+<div class="qa" id="E2">
+  <p class="q">Can code generation be used for any Super Block?</p>
+  <p class="a">It can for most Super Blocks. The only restriction is that the blocks inside the Super Block should not generate asychronous events. As for continuous-time dynamics, only explicit blocks are allowed and for standalone applications, the generated code contains fixed-step solvers.</p>
+</div>
+<div class="qa" id="E3">
+  <p class="q">Can Scicos generate standalone code for any Super Block?</p>
+  <p class="a">Many restrictions present previous versions have been lifted in Scicos 4.4. It is now possible to generate code for almost any Super Block.</p>
+</div>
+<h2>Modelica extension</h2>
+<div class="qa" id="F1">
+  <p class="q">When is the Modelica compiler used in Scicos?</p>
+  <p class="a">Scicos does not use Modelica as long as the diagram contains only standard Scicos blocks, i.e., blocks with explicit inputs and outputs. Modelica is used to model implicit blocks used for component based modeling. Such blocks have ports which are not labeled a priori as input or output. They allow in particular the modeling of electrical or mechanical components.</p>
+</div>
+<div class="qa" id="F2">
+  <p class="q">Which Modelica compiler is used in Scicos?</p>
+  <p class="a">modelicac is a free open source compiler developed in the framework of the RNTL Simpa project. This compiler, which covers only very partially the features of the Modelica language, is replaced by a more complete compiler, developed in the Simpa2 project by LMS-Imagine.</p>
+</div>
+<div class="qa" id="F3">
+  <p class="q">I cannot run models with Modelica components, I get an error message about "nmake" not being available. Why?</p>
+  <p class="a">Modelica compiler generates C code that has to be compiled. Under the Windows operating system, you need to have the Visual C++ or the free Visual Express compiler installed on your computer.</p>
+</div>
+<div class="qa" id="F4">
+  <p class="q">I have a Modelica code describing the dynamics of a block, what is the easiest way to use it in Scicos? Can I avoid writing an interfacing function?</p>
+  <p class="a">Yes, you can use the Modelica Generic block in the Others palette.</p>
+</div>
+</div>
+</body>
+</html>

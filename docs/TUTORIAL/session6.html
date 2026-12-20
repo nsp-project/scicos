@@ -1,0 +1,184 @@
+<HTML>
+<HEAD>
+   <META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+   <META NAME="GENERATOR" CONTENT="Mozilla/4.04 [en] (X11; I; Linux 2.0.32 i586) [Netscape]">
+   <TITLE>Scicos Home Page</TITLE>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</HEAD>
+<BODY TEXT="#000000" BGCOLOR="#C0C0C0" LINK="#0000FF" VLINK="#FF6666" ALINK="#FF0000" BACKGROUND="back2.gif" NOSAVE>
+
+<UL>
+<CENTER>
+<H1>
+<FONT SIZE=+4>Scicos tutorial</FONT></H1></CENTER>
+</UL>
+&nbsp;
+<CENTER>
+<H2>
+<B><U><FONT COLOR="#3366FF"><FONT SIZE=+3>Session 6: Conditioning with
+Synchro blocks</FONT></FONT></U></B></H2></CENTER>
+<B>We have already seen that all the blocks in a Scicos diagram need not
+have the same activation time sets. A diagram containing time-dependent
+blocks, which are always active, and a block driven by an event clock is
+an example. We have also seen that a diagram can have two independent sources
+of events driving each different blocks.&nbsp; Another situation that multiple
+activation times arises is when conditioning is used.</B><B></B>
+
+<P><B>Synchro blocks are used to condition block activation. Specifically,
+a synchro block routes events received on its input activation port to
+one of its output activation ports. The selected output activation port
+depends on the value of the regular input of the block.</B>
+<BR>
+<HR WIDTH="100%">
+<BR><B><FONT COLOR="#3366FF"><FONT SIZE=+1>Construct the following diagram
+by copying blocks from the palettes</FONT></FONT></B>
+<HR WIDTH="100%">
+<CENTER><IMG SRC="sess612.gif" HEIGHT=474 WIDTH=612></CENTER>
+
+<CENTER><B>Conditioning in Scicos: <TT><FONT COLOR="#FF0000"><FONT SIZE=+1>If-then-else
+</FONT></FONT></TT>is a Synchro block</B>
+<HR WIDTH="100%"></CENTER>
+The <TT><FONT COLOR="#FF0000"><FONT SIZE=+1>If-then-else </FONT></FONT></TT>routes
+the incoming activation signal (in this case the events received from the
+clock) to one of its output activation iports. If the input (i.e. the output
+of the <TT><FONT COLOR="#FF0000"><FONT SIZE=+1>random generator</FONT></FONT></TT>
+block) is positive, it routes it to the first output activation port, otherwise
+it routes it to the second port. The <TT><FONT COLOR="#FF0000"><FONT SIZE=+1>random
+generator</FONT></FONT></TT> generates a random value everytime it is activated.
+The block parameters determine the properties of the random variable (Gaussian,
+uniform, mean, etc...).&nbsp; The <TT><FONT COLOR="#FF0000"><FONT SIZE=+1>square
+wave generator</FONT></FONT></TT> block
+<BR>copies its internal state to the output and changes the sign of its
+internal state everytime it is activated.
+<HR WIDTH="100%">
+<BR><B><FONT COLOR="#3366FF"><FONT SIZE=+1>Set block parameters and simulate</FONT></FONT></B>
+<BR><B><FONT COLOR="#000000">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Select the
+Gaussian option for the </FONT><FONT SIZE=+2><TT><FONT COLOR="#FF0000">random
+generator</FONT></TT></FONT></B><FONT SIZE=+2>. </FONT><B><FONT COLOR="#000000">Modify
+</FONT><TT><FONT SIZE=+2><FONT COLOR="#FF0000">MScope</FONT><FONT COLOR="#000000">
+</FONT></FONT></TT><FONT COLOR="#000000">parameters to obtain 3 inputs
+and set the display style to symbols. simulation result for </FONT><TT><FONT COLOR="#FF0000"><FONT SIZE=+2>Clock</FONT><FONT SIZE=+1>
+</FONT></FONT></TT><FONT COLOR="#000000">period of 2 is given below.&nbsp;</FONT></B>
+<HR WIDTH="100%">
+<CENTER><IMG SRC="sess621.gif" HEIGHT=481 WIDTH=573></CENTER>
+
+<CENTER><B>The <TT><FONT COLOR="#FF0000"><FONT SIZE=+1>MScope </FONT></FONT></TT>display</B></CENTER>
+
+
+<P>Note that the blocks of this diagram are activated only at event times
+(except for the constant 1 block which is only activated once at initialization).
+The <FONT COLOR="#FF0000">Plus</FONT> (+) block is not explicitely activated
+by an activation signal, but it <B>inherits </B>its activation times from
+its input signals, and in particular the <FONT COLOR="#FF0000">Plus</FONT>
+(+) block in this case. In general, a block with no input activation ports
+is either active permanently if it is <B>time-dependent </B>or it inherits
+its activation times from its input signals.&nbsp; In this latter case,
+its activation times are the union of the activation times of its input
+signals. As for time-dependent blocks, we have already seen the <TT><FONT COLOR="#FF0000"><FONT SIZE=+1>sinusoid
+generator</FONT></FONT></TT>. These blocks, even if they have inputs, they
+don't inherit from them; they simply are always active.
+<CENTER>
+<HR WIDTH="100%"></CENTER>
+<B><FONT COLOR="#3366FF"><FONT SIZE=+1>Modify the diagram as follows</FONT></FONT></B>
+<BR><B><FONT COLOR="#000000">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; It is natural
+to consider now conditional events loop, for example a counter which counts
+and then stops at zero. There are however specific problems with that which
+we shall see here.</FONT></B>
+<HR WIDTH="100%">
+<CENTER><IMG SRC="sess63.gif" HEIGHT=481 WIDTH=612></CENTER>
+
+<CENTER><B>This diagram is not valid and the compiler signals an algebraic
+loop</B></CENTER>
+
+<CENTER>
+<HR WIDTH="100%"></CENTER>
+The problem here is that in order to decide whether the <TT><FONT COLOR="#FF0000"><FONT SIZE=+1>If-then-else
+</FONT></FONT></TT>block should route the incoming event to the <FONT COLOR="#3366FF">then</FONT>
+port or the <FONT COLOR="#3366FF">else</FONT> port, we need the value of
+the output of the <TT><FONT COLOR="#FF0000"><FONT SIZE=+1>1/z</FONT></FONT></TT>
+block. But this output depends on the event coming (or not coming) from
+the <TT><FONT COLOR="#FF0000"><FONT SIZE=+1>If-then-else </FONT></FONT></TT>block.
+This is an indeterminism which we call an algebraic event loop.
+
+<P>It may seem that the <TT><FONT COLOR="#FF0000"><FONT SIZE=+1>1/z</FONT></FONT></TT>
+block, which is in a way a delay block, should break the loop. But it doesn't.
+The reason is that the <TT><FONT COLOR="#FF0000"><FONT SIZE=+1>1/z</FONT></FONT></TT>
+block functions as follows:
+<CENTER><IMG SRC="pic.gif" HEIGHT=250 WIDTH=600></CENTER>
+
+<CENTER><B>The inside of the <TT><FONT COLOR="#FF0000"><FONT SIZE=+1>1/z</FONT></FONT></TT>
+block</B></CENTER>
+
+<CENTER>
+<HR WIDTH="100%"></CENTER>
+As we can see in the above picture, when the <TT><FONT COLOR="#FF0000"><FONT SIZE=+1>1/z
+</FONT></FONT></TT>block is activated, first the content of the memory
+is copied to the output and then the input is copied to into the memory.
+So there is no immediate relation between the input and the ourtput but
+there is one between the input activation signal and the output. So in
+order to break the loop, we need to make the output of the <B>MEMORY </B>block
+available outside the block. This however is not possible in a <B>regular
+block</B>. That is why in Scicos there is a specific block called <TT><FONT COLOR="#FF0000"><FONT SIZE=+1>Mem</FONT></FONT></TT>
+(in the <TT><FONT COLOR="#FF0000"><FONT SIZE=+1>Others</FONT></FONT></TT>
+palette) which does just that.
+<CENTER>
+<HR WIDTH="100%"></CENTER>
+<B><FONT COLOR="#3366FF"><FONT SIZE=+1>Modify the diagram as follows</FONT></FONT></B>
+<BR><B><FONT COLOR="#000000">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; To see the
+inheritance mechanism, two independent event sources are included in the
+diagram. The period of the second clock is also set to 2 but the initial
+time is changed to .3 (from 0).</FONT></B>
+<CENTER>
+<HR WIDTH="100%"><IMG SRC="sess64.gif" HEIGHT=481 WIDTH=612></CENTER>
+
+<CENTER><B>This diagram has no algebraic loop and compiles</B>
+<HR WIDTH="100%"></CENTER>
+
+<CENTER>If we intialize the Mem content to a positive value, at every clock
+event this value is decreased by 1 until it becomes zero. From then on,
+clock events are diverted to else output activation port of the If-then-else
+block and Mem remains inactive.
+<HR WIDTH="100%"></CENTER>
+<B><FONT COLOR="#3366FF"><FONT SIZE=+1>Simulate the diagram</FONT></FONT><FONT COLOR="#000000"></FONT></B>
+<BR><B><FONT COLOR="#000000">&nbsp;&nbsp;&nbsp; The </FONT><TT><FONT COLOR="#FF0000"><FONT SIZE=+1>Mem
+i</FONT></FONT></TT><FONT COLOR="#000000">s initialized to 10. The simulation
+goes on up to the final time defined in </FONT><TT><FONT COLOR="#FF0000"><FONT SIZE=+1>Setup
+</FONT></FONT></TT><FONT COLOR="#000000">of the </FONT><TT><FONT COLOR="#FF0000"><FONT SIZE=+1>Simulation</FONT></FONT></TT><FONT COLOR="#000000">
+menu. It is possible to stop the simulation when 0 is reached by connecting
+the else port of </FONT><TT><FONT COLOR="#FF0000"><FONT SIZE=+1>If-then-else</FONT></FONT></TT><FONT COLOR="#000000">
+to a </FONT><TT><FONT COLOR="#FF0000"><FONT SIZE=+1>Stop</FONT></FONT></TT><FONT COLOR="#000000">
+block (</FONT><TT><FONT COLOR="#FF0000"><FONT SIZE=+1>Event</FONT></FONT></TT><FONT COLOR="#000000">
+palette).</FONT></B>
+<HR WIDTH="100%">
+<CENTER><IMG SRC="sess65.gif" HEIGHT=431 WIDTH=612></CENTER>
+
+<CENTER><B><TT><FONT SIZE=+1><FONT COLOR="#FF0000">Scope </FONT><FONT COLOR="#000000">output</FONT></FONT></TT></B>
+<HR WIDTH="100%"></CENTER>
+<B><I><FONT SIZE=+1>Ready to go on?</FONT></I></B>
+<TABLE BORDER COLS=1 WIDTH="100%" NOSAVE >
+<TR>
+<TD>&nbsp;Yes, <BLINK><FONT SIZE=+1><A HREF="session7.html">I am ready
+for Session 7</A></FONT></BLINK></TD>
+</TR>
+
+<TR>
+<TD>&nbsp;No, <FONT SIZE=+1><A HREF="tutorial.html">I want to go back</A></FONT>&nbsp;</TD>
+</TR>
+</TABLE>
+
+<HR><B>For more information about Scicos, send an e-mail to Doctor Scilab:
+<U><A HREF="mailto:Scilab@inria.fr">Scilab@inria.fr</A></U></B>
+<CENTER>
+<HR></CENTER>
+
+<CENTER>&nbsp;</CENTER>
+
+<CENTER>&nbsp;</CENTER>
+
+<CENTER><FONT SIZE=-1>For suggestions about this Web server, send an e-mail
+to <B><A HREF="mailto:Scilab@inria.fr">Scilab@inria.fr</A></B></FONT></CENTER>
+&nbsp;
+<BR>&nbsp;
+</BODY>
+</HTML>

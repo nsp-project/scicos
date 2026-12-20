@@ -1,0 +1,406 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN">
+<html>
+  <head>
+    <title>Scicos Homepage</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Scicos Home Page" >
+    <meta
+       name="keywords"
+       content="scicos,scicoslab,scilab,stateflow,rtw,modeling,simulation,
+		differential equations,code generation,real time,dsp,control,signal
+		processing,modelica,hardware in the loop,simulink,electrical 
+		engineering,design,technical computing,scientific software,math
+		software,state space,data acquisition,embedded systems,dymola,fft,
+		time series,digital filtern,filter,sundials,lsodar,dassl,block diagram editor"
+       >
+    <link rel="stylesheet" type="text/css" href="scicos.css">
+  <link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+
+  <body>
+    <nav id="topnav">
+    <a class="brand" href="index.html"><img src="img/F-carre.svg" alt="Scicos"></a>
+    <input type="checkbox" id="navtoggle" aria-label="Menu">
+    <label for="navtoggle" class="burger">&#9776;</label>
+    <div class="links">
+      <a href="downloads.html">Download</a>
+      <a href="history.html">History</a>
+      <a href="screenshots.html">Screenshots</a>
+      <a href="documentations.html">Documentation</a>
+      <a href="reportbugs.html">Support</a>
+      <a href="scicosaddtools.html">Related projects</a>
+      <a href="newbook.html">Book</a>
+    </div>
+  </nav>
+
+    <div id="mainFrame">
+      <h1><a name="top"></a><img src="img/ScicosLogoSmall.png" alt="Scicos" class="logo"> Scicos: Block diagram modeler/simulator</h1>
+
+      <div class="intro">
+	<img src="img/demos/introtext.png" border="0">
+	<big><b>Scicos</b> is a graphical dynamical system modeler and
+	  simulator developed in the Metalau project at 
+          <a href="http://www.inria.fr">INRIA</a>, 
+          <a href="http://www.inria.fr/rocquencourt">Paris-Rocquencourt center</a>. 
+	  With <b>Scicos</b>, user can create block diagrams to model and simulate the dynamics of hybrid
+	  dynamical systems and compile models into executable code. 
+	  <b>Scicos</b> is used for signal processing, systems control, queuing systems, and to
+	  study physical and biological systems.&nbsp;New extensions allow generation of component based
+	  modeling of electrical and hydraulic circuits using&nbsp; the <a href="http://www.modelica.org/">Modelica</a> 
+	  language.
+	  <br>
+	  <br>
+	  <b>With Scicos you can:</b>
+	</big>
+	<ul>
+	  <li><big>Graphically model, compile, and simulate dynamical systems</big></li>
+	  <li><big>Combine continuous and discrete-time behaviors in the same model</big></li>
+	  <li><big>Select model elements from <a href="palettes.html">Palettes</a> of standard blocks</big></li>
+	  <li><big>Program new blocks in C, Fortran, or Scilab Language</big></li>
+	  <li><big>Run simulations in batch mode from Scilab environment</big></li>
+	  <li><big>Generate C code from Scicos model using a <span style="font-style: italic;">Code Generator</span></big></li>
+	  <li><big>Run simulations in real time with and real devices using <a href="scicoshil.html">Scicos-HIL</a></big></li>
+	  <li><big>Generate&nbsp;<em>hard real-time</em> control executables with <a href="scicosrtai.html">Scicos-RTAI</a>
+	      and <a href="http://www.evidence.eu.com/content/view/175/216">Scicos-FLEX</a></big></li>
+	  <li><big>Use&nbsp;<a href="scicosmodelica.html">implicit blocks</a> developed in&nbsp; the Modelica language.</big></li>
+	  <li><big>Discover new Scicos capability using additional toolboxes.</big></li>
+	</ul>
+	<br>
+	<big><a href="features.html" class="main" id="Readmore">&gt;&gt; Read detailed features</a></big>
+	<br>
+	<br>
+	<big><a href="FAQ.html" class="main" id="Readmore">&gt;&gt; Read Frequently asked questions</a></big>
+	<br>
+	<h3>
+	  <b>
+	    Scicos has been created by <a href="RN.html">Ramine Nikoukhah</a> 
+	    and developed in the METALAU project at <a href="http://www.inria.fr">INRIA</a>, Paris-Rocquencourt center.
+	  </b>
+	</h3>
+
+	<span class="mainSectionNews"></span>
+	<h3><big><span class="mainSectionNews"><b>News</b></span></big></h3>
+
+	<big><b>2016-09-11</b> Scicos is now officially released as part of the scientific software package
+	    <a href="http://cermics.enpc.fr/~jpc/nsp-tiddly/mine.html">NSP</a>. 
+	    <a href="http://cermics.enpc.fr/~jpc/nsp-tiddly/mine.html#Download">NSP-1.1 may be downloaded as sources or as binary packages for windows and linux</a> (MacOSX
+	    will be made available soon). This new release of NSP contains ports of scicoslab toolboxes, the control, robust control and signal processing toolboxes (F. Delebecque et al.). The new release of Scicos contains in particular Simport (Pierre Weis et al.), a Simulink import assistance tool and two toolboxes (modnum from A. Layec and coselica from D. Reusch).
+	</big>
+	<br><br>
+
+
+	<big><b>2016-08-01</b> <a href="http://www.clarktelecommunications.com/design.htm">SDR_Ursinho Software Defined Receiver</a>.
+	  Design, Simulation and Construction of a Modern Software Defined Direct Conversion Receiver.
+	  Ideal as Lab Course for College/University Telecommunications Course.
+	  Hardware component of <a href="http://www.clarktelecommunications.com/simulation.htm">HF High Frequency Radio Telecommunications Learn by Simulation</a>.
+	</big>
+	<br><br>
+	
+	<big><b>2016-02-12</b> <a href="http://cermics.enpc.fr/~jpc/scilab-gtk-tiddly/files/modnum_43_scicoslab_bin.exe">Modnum</a>.
+          A new release of Modnum for ScicosLab 4.4.2 is available.
+	</big>
+	<br><br>
+
+	<big><b>2015-10-11</b> <a href="http://www.clarktelecommunications.com/hf_tel_short/hf_tel_short.zip">HF High Frequency Radio Telecommunications Learn by Simulation</a>. Learn HF radio by building receiver structures, synthesizers and digital modems (RTTY/PSK/MFSK/PACTOR) in Scicos software. Build models for HF propagation and study propagation prediction. Ideal for Amateur Radio Operators and HF radio operators.</big>
+	<br>
+	<br>
+	<big><b>2015-10-7</b> <a href="downloads.html">Scicos 4.4.2</a>
+	  has been released. Packages for Windows and Mac OS X platforms are available <a href="downloads.html">here</a>. 
+	  This release is mainly a bug fixing release and provides support for the latest version of Visual Studio.</big>
+	<br>
+	<br>
+	<big><b>2014-05-30</b> <a href="http://www.evidence.eu.com">Evidence</a> released a new version of
+	  <a href="http://www.e4coder.com">E4Coder</a> including Arduino code generation support
+	  (<a href="https://www.youtube.com/watch?v=H-Oe5Mlm__s">online video</a>),
+	  as well as various code generation optimizations for small microcontrollers.
+	</big>
+	<br><br>
+
+	<big><b>2013-12-20</b> <a href="http://www.evidence.eu.com">Evidence</a> released a new
+	  version of <a htef="http://www.e4coder.com">E4Coder</a> including RTAI and Bare Metal code generation, various optimizations in the code generated,
+	  and new blocks supported.
+	</big><br><br>
+
+	<big><b>2013-12-20</b> <b>A new release of Coselica is available </b>
+	  <a href="http://www.kybdr.de/software#coselica_toolbox_fuer_scicoslab"> for download.</a>
+	  It contains a new Electrical.MultiPhase palette of blocks, which allows basic modeling of electrical multiphase-phase systems.
+	</big><br><br>
+
+	<big><b>2013-11-22</b> <b>Amateur Radio Operators</b>
+	  - If you have a great idea about a new project, why not build it in Scicos/Modnum just to make sure
+	  it behaves the way you want it to, before buying all the components.
+          <a href="http://www.arrl.org/files/file/QEX_Next_Issue/Nov-Dec_2013/Table_of_Contents_QEX_11_13.pdf">QEX magazine Nov/Dec 2013, p.37, describes how</a>.
+	</big><br><br>
+
+	<big><b>2013-6-30</b> <b>Modnum </b>
+          - A new release for the Scicos-Modnum block sets is available
+	  <a href="http://www.scicos.org/ScicosModNum/modnum_web/web/eng/eng.htm">here</a>.
+	  Please report all problems to <a href="mailto: alan.layec@xlim.fr">alan.layec@xlim.fr</a>.
+	</big>
+	<br><br>
+
+	<big><b>2013-05-20</b>
+	  <a href="http://www.evidence.eu.com">Evidence</a> released
+	  <a href="http://www.e4coder.com/e4box">E4Box</a>,
+	  a rapid prototyping hardware box provided with ScicosLab, RTAI, Comedi,
+	  E4Coder, and a Data Acquisition board, all preinstalled and ready to use.
+	</big>
+	<br><br>
+
+	<big><b>2013-05-20</b>
+	  <a href="http://www.evidence.eu.com">Evidence</a> released a
+	  new version of <a href="http://www.e4coder.com">E4Coder</a>
+	  including Linux host support, code generation for Linux and
+	  Windows targets, GUI code generation.
+	</big>
+	<br><br>
+
+	<big><b>2013-01-11</b>
+	  The D-Day Pigeon Code remains a mystery. Can you solve this? A solution attempt with complete bibliography and Scicos code examples for Frequency Analysis and Vigenère Encryption can be found
+	  <a href="http://www.clarktelecommunications.com/ddaycode"> here</a>.
+	</big><br><br>
+
+	<big><b>2013-01-11
+	    A new release of <a href="http://www.kybdr.de/software#coselica_toolbox_fuer_scicoslab"> Coselica</a> is available for download.</b> 
+	  It contains some new blocks (operational amplifier models, MatrixGain),
+	  improved blocks (Rotational.Inertia, HeatCapacitor), and utilities
+	  to facilitate the update of old diagrams.
+	</big><br><br>
+
+	<big><b>2012-11-21 
+	    The <a href="http://www.e4coder.com">E4Coder</a> Toolset has been launched by
+	    <a href="http://www.evidence.eu.com">Evidence Srl</a>.</b> It providesefficient
+	  code generation for microcontrollers, Flat
+	  and Parallel State Machine Simulation and Code Generation, and User
+	  Interface Prototyping.
+	</big><br><br>
+
+	<big><b>2012-7-9 
+	    Learn Telecommunications by building signals using Scicos & ScicosLab</b>. Start off with baseband signals and proceed all the way to CDMA and OFDM. 
+	  <a href="http://www.clarktelecommunications.com/simulation">
+	    Learn Telecommunications by Simulation</a> is an eBook containing all the simulation code and explanatory videos.
+	</big><br><br>
+
+	<big><b>2012-3-28  <a href="https://github.com/arktools/arktoolbox/tree/master/arktoolbox-scicos">The
+	      Autonomous Robotics Kit ScicosLab Toolbox (arkscicos)</a></b> is now available for
+	  Windows, Mac and Linux. Visit the 
+	  <a href="https://github.com/arktools/arkscicos/wiki">wiki</a>
+	</big><br><br>
+
+	<big><b>2012-2-3  <a href="http://www.evidence.eu.com/products/smcube.html">SMCube is now
+	      available for ScicosLab</a></b>. SMCube is a tool for modeling, simulation,
+	  and code generation of discrete time finite state machines (FSM).
+	</big><br><br>
+
+	<big><b>2012-1-9</b> Scicos 4.4.1 is now available for Lion MacOSX. The package can be downloaded <a href="http://www.scicoslab.org">here</a>.
+	</big><br><br>
+
+	<big><b>2011-4-8  <a href="downloads.html">Scicos 4.4.1</a></b> has been released.
+	  Packages for Windows, Linux and Mac platforms are available
+	  <a href="downloads.html">here</a>.  This release is mainly a
+	  bug fixing release, however there have been some new
+	  additions and improvements wrt to Scicos 4.4. In particular,
+	  the Coselica toolbox is now included in the package. The
+	  <a href="http://www.kybdr.de/software">Coselica toolbox</a>,
+	  developed by Dr. Dirk Reusch, provides a large number of
+	  Modelica blocks for the Scicos environment.
+	  <br>
+	  Some improvements in Scicos are:
+	</big>
+	<ul>
+	  <li> Improved scope performance under Linux and some stability issues fixed under Windows.</li>
+	  <li> More facilities to manipulate masks: it is now possible to restore a removed mask.</li>
+	  <li> More blocks accept integer datatype input/outputs and scalable initial conditions.</li>
+	  <li> Annotations (text of TEXT block) can now be multiline.</li>
+	</ul>
+	<big>
+	  A number of reported bugs have also been fixed, in particular two serious bugs in the integral and 1/z blocks.
+	  <br>
+	  If you encounter problems installing or using Scicos, visit the <a href="reportbugs.html">Support Section</a>.
+	</big>
+	<br><br>
+
+	<big><b>2011-1-8</b> The stable version of <a href="downloads.html">Scicos 4.4</a>
+          is being released. Packages for Windows and some Linux platforms are already available
+	  <a href="downloads.html">here</a>. Other packages are being created and will be posted shortly. Please report all problems to 
+	  <a href="mailto:scicos@inria.fr">scicos@inria.fr</a>.
+	</big>
+	<br><br>
+
+	<big><b>2010-10-25</b> The Modelica compiler used in Scicos is now available under GPL.
+	  Version 1.12.2 can be downloaded from <a href="https://gforge.inria.fr/projects/scicoslab/" class="main" id="Readmore"> InriaGForge.</a>
+	</big>
+	<br><br>
+
+	<big><b>2010-10-25</b> 
+	  More than seventy people from academia and industry have attended the three 
+	  days training course "Scicoslab 2010", organized in collaboration with
+	  Florence University. The five tutors have shown how to use ScicosLab
+	  and its toolboxes to simulate and generate code for real time embedded
+	  control systems, from simple PIDs to complex robotics applications.
+	  All the course materials (slides, documentation, examples and photos)
+	  are available 
+	  <a href="http://erika.tuxfamily.org/wiki/index.php?title=ScicosLab_Course_October_2010_-_Florence 
+		   " class="main" id="Readmore"> here</a>
+	</big><br><br>
+
+	<big><b>2010-9-9</b> A 3 day training Course on simulation and
+	  automatic code generation for real time embedded systems
+	  using ScicosLab and Erika/Linux will take place in Florence
+	  University in October
+	  2010.  <a href="http://erika.tuxfamily.org/scilabscicos/scicoslabcourse2010.html"
+		    class="main" id="Readmore">&gt;&gt; Read more</a>
+
+	</big>
+	<br><br>
+
+	<big><b>2010-6-28</b> Scicos-ITM v1.0 (Integrated Tokamak
+	  Modeling toolbox for ScicosLab developed by Simone Mannori,
+	  Roberto Bucher, ScicosLab Dev. Team) will be presented at
+	  the next "ITM Working Session Code Camp on Control
+	  Activities" at CEA Cadarache. Scicos has been selected for
+	  modeling, simulation and automatic code generation by the
+	  CEA team (ISIP) working on control technologies for
+	  thermonuclear fusion applications.
+	</big>
+	<br><br>
+
+	<big><b>2010-6-15</b> Technology transfer and non-exclusive
+	  licensing agreement for Scicos software: INRIA and Altair
+	  Engineering, Inc. have signed a technology transfer and
+	  non-exclusive licensing agreement for Scicos software
+	  developed by the METALAU project team based at the
+	  Paris-Rocquencourt INRIA research center.
+	  <a href="http://www.scicos.org/inria-altair.html" class="main" id="Readmore">&gt;&gt; Read more</a>
+	</big>
+        <br><br>
+
+	<big><b>2010-5-23</b> A new release of the ScicosLab Pack is
+	  available from Evidence with full ScicosLab support. The
+	  ScicosLab Pack allows Code Generation for Microchip dsPIC DSC,
+	  the FLEX boards and for educational control plants.
+	  <a href="http://erika.tuxfamily.org/scilabscicos.html" class="main" id="Readmore">&gt;&gt; Read more</a>
+	</big>
+        <br><br>
+
+	<big><b>2010-4-16</b> An educational ball and plate plant for
+	  teaching automatic control is now available from Evidence with full
+	  Scicos support.
+	  <a href=" http://www.evidence.eu.com/content/view/362/433/" class="main" id="Readmore">&gt;&gt; Read more</a>
+	</big>
+	<br><br>
+
+	<big><b>2010-2-10</b> <a href="downloads.html">Scicos 4.4</a> is now available
+	  for Windows, Mac and a number of Linux platforms. Please report all problems to 
+	  <a href="mailto:scicos@inria.fr">scicos@inria.fr</a>.
+	</big>
+	<br><br>
+
+	<big><b>2010-2-1</b>  The new edition of the reference book on 
+	  modeling and simulation in Scilab/Scicos,
+	  <a href="newbook.html">Modeling and Simulation in Scilab/Scicos 
+	    with ScicosLab 4.4</a> has been published.
+	  <a href="newbook.html" class="main" id="Readmore">&gt;&gt; Read more</a>
+	</big>
+        <br><br>
+
+	<big><b>2009-12-18</b> Scicos 4.4 is now available
+	  <a href="downloads.html">
+	    here</a> (only Windows version available for the moment, Linux and Mac versions
+	  will follow in the coming days). Please report all problems to 
+	  <a href="mailto:scicos@inria.fr">scicos@inria.fr</a>.
+	  <br>
+	  Scicos 4.4 is a major release. It includes many improvements
+	  and some new functionality. Major changes concern the code
+	  generator, the simulator and some important blocks. Here is
+	  a partial list of changes with respect to Scicos 4.3:
+	</big>
+	<br>
+	<ul>
+          <big>Graphical editor:</big> Improved block dialog boxes
+	  with XML import/export, addition of Bus links (experimental
+	  for the moment), introduction of new facilities for
+	  constructing nice diagrams (automatic adjustment of block
+	  locations to obtain horizontal and vertical links, gridding),
+	  addition of an option to use fixed size fonts in block icons
+	  to obtain a more uniform look, and bug corrections in
+	  particular in the Masking and Atomic operations.
+	  <br>
+
+	  <big>Scicos/Modelica compilers:</big> Better integration of
+	  the latest version of the Modelica compiler and some minor
+	  bug corrections in the Scicos compiler.  In this version,
+	  the Scicos compiler can also call the interfacing functions
+	  of Scicos and Modelica blocks with the job 'compile' during
+	  the compilation process to improve checks/sets of some block
+	  parameters (like input/output sizes and types...)
+	  <br>
+
+	  <big>Simulator:</big> Important architectural changes and the addition of a new solver.
+	  <br>
+
+	  <big>Code Generator:</big> It includes major improvements
+	  allowing in particular its application to models with
+	  asynchronous dynamics and Modelica components. Its usage via
+	  the Atomic operation allows separate compilation of
+	  non-directly-communicating Modelica parts within the same
+	  Scicos diagram.  Default properties of the code generator
+	  for each Super block can now be set using a GUI.  Standalone
+	  code generation now works for all Scicos diagrams (except
+	  for diagrams that use Scilab blocks) including diagrams with
+	  continuous-time dynamics requiring ODE/DAE solvers.
+	  <br>
+
+	  <big>Library of blocks:</big> A new palette (Iterators) has
+	  been added and many improvements have been made in existing
+	  blocks, in particular the delay blocks and the scopes. The
+	  main scope blocks can now function by inheritance in most
+	  situations so their activation input port is no longer
+	  present by default.  An interactively editable Scilab block
+	  of type 5 has been added.
+	  <br>
+
+	  <big>Modelica initialization tool:</big> The graphical
+	  interface has been improved and additional numerical solvers
+	  are used.
+	</ul>
+	<br><br>
+
+	<big><b>2009-9-26</b> <b>RTSS 1.0.0</b> - A new release of the
+	  Robotics Toolbox for Scilab/Scicos is now available for
+	  <a href="http://rtss.sourceforge.net/">download</a>.
+	  RTSS is intended for modeling and simulation of robotic manipulators
+	  in the Scilab/Scicos environment and has been developed at Centro
+	  "E. Piaggio" by Matteo Morelli. See the 
+	  <a href="http://groups.google.com/group/comp.soft-sys.math.scilab/browse_thread/thread/8784e1c08b99bc39#">
+	    official announcement</a> for more details.
+	</big>
+	<br>
+	<br>
+
+	<big><b>2009-7-22</b> <b>Modnum </b>
+	  - A new release for the Scicos-Modnum block sets is available
+	  <a href="http://www.scicos.org/ScicosModNum/modnum_web/web/eng/eng.htm">here</a>.
+	  Please report all problems to <a href="mailto: alan.layec@inria.fr">alan.layec@inria.fr</a>.
+	</big>
+	<br>
+	<br>
+      </div>
+    </div>
+    <hr>
+    <table width="99%">
+      <tbody>
+	<tr class="footer">
+	  <td><img src="img/logoInria.svg" alt="Inria" style="height: 40px; width: auto"></td>      <td><b>Webmaster:</b> <a href="mailto:scicos@inria.fr">
+	      Francois.delebecque@inria.fr</a></td>
+	  <td>Copyright &copy; 1994-2015. INRIA.<br>
+	    Scicos is an INRIA product. </td>
+	  <td>Designer &amp; Co-editor: Thomas Netter</td>
+	</tr>
+      </tbody>
+    </table>
+    
+  </body>
+</html>

@@ -1,0 +1,127 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+   <meta name="GENERATOR" content="Mozilla/4.5 [en] (X11; I; Linux 2.0.36 i686) [Netscape]">
+   <title>Scicos Home Page</title>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</head>
+<body text="#000000" bgcolor="#C0C0C0" link="#0000FF" vlink="#FF6666" alink="#FF0000" background="back2.gif" nosave>
+
+<ul>
+<center>
+<h1>
+<font size=+4>Scicos tutorial</font></h1></center>
+</ul>
+
+<center>
+<h2>
+<b><u><font color="#3366FF"><font size=+3>Session 4: vector input outputs</font></font></u></b></h2></center>
+<b>We have already seen that blocks can have more than one input. They
+can also have more than one output and, moreover, each input and output
+can be vectorized. Thus to each port, it is associated a size. When connecting
+an output port to an input port, port sizes must be equal.</b>
+<hr WIDTH="100%">
+<br><b><font color="#3366FF"><font size=+1>Construct the following diagram
+by copying blocks from the palettes</font></font></b>
+<hr WIDTH="100%">
+<center><img SRC="sess41.gif" height=481 width=612>
+<br><b>Scicos diagram with multiplexer</b>
+<hr WIDTH="100%"></center>
+The <tt><font color="#FF0000"><font size=+1>Mux</font></font></tt> (multiplexer)
+is in the <font color="#FF0000">Branching</font> palette. This block can
+have any number of inputs (each can be vectorized); the output is a vector
+obtained as concatenation of the inputs. The only parameter of this block
+is the number of inputs; there is no need to specify the size of each input.
+Scicos figures the size by examining the blocks to which each input port
+is connected. In the above example, the inputs are of size one and consequently
+the output is a vector of size 2. Similarly for the&nbsp; <tt><font color="#FF0000"><font size=+1>Scope</font></font></tt>
+(here is no need to specify the size of the input vector, it is adjusted
+automatically.&nbsp;
+<hr WIDTH="100%">
+<br><b><font color="#3366FF"><font size=+1>Simulate</font></font></b>
+<br><b><font color="#000000">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; The simulation
+result is given below.&nbsp;</font></b>
+<hr WIDTH="100%">
+<center><img SRC="sess42.gif" height=431 width=601>
+<br><b>The Scope display</b></center>
+
+<p>Note that the Scope, when it receives a vector input, superimposes the
+corresponding signals.
+<center>
+<hr WIDTH="100%"></center>
+<b><font color="#3366FF"><font size=+1>Modify the diagram as follows</font></font></b>
+<br><b><font color="#000000">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; The </font><tt><font color="#FF0000"><font size=+1>Demux</font></font></tt><font color="#000000">
+block does exactly the opposite of </font><tt><font color="#FF0000"><font size=+1>Mux,</font></font></tt><font color="#000000">
+i.e., it cuts the input vector into smaller size vectors.</font></b>
+<hr WIDTH="100%">
+<center><img SRC="sess43.gif" height=481 width=612>
+<br><b>Demux block undo what Mux has done</b>
+<hr WIDTH="100%"></center>
+To avoid that the outputs of <tt><font color="#FF0000"><font size=+1>Scope</font></font></tt>
+and <font color="#FF0000"><tt><font size=+1>MScope</font></tt> </font>be
+displayed on the graphics, make sure to set <tt><font color="#FF0000"><font size=+1>MScope</font></font></tt>
+parameters such that it uses a different graphics window.
+<center>
+<hr WIDTH="100%"></center>
+<b><font color="#3366FF"><font size=+1>Modify the diagram as follows</font></font></b>
+<br><b><font color="#000000">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; The new block
+realizes the linear dynamical system:</font></b>
+<br>&nbsp;
+<table BORDER COLS=1 WIDTH="100%" NOSAVE >
+<tr>
+<td><b>dx/dt = Ax + Bu&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</b>u is the input vector, x the internal state</td>
+</tr>
+
+<tr>
+<td>&nbsp;&nbsp;&nbsp; <b>y&nbsp; = Cx + Du&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</b>y is the output</td>
+</tr>
+</table>
+
+<center>
+<hr WIDTH="100%"><img SRC="sess44.gif" height=481 width=612>
+<br><b>The new block is a linear dynamical system</b>
+<hr WIDTH="100%"></center>
+<b><font color="#3366FF"><font size=+1>Modify block parameters of the new
+block as follows</font></font></b>
+<br><b><font color="#000000">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Note that the
+block parameters are: A, B, C and D matrices.&nbsp; They define the sizes
+of input and output vectors.</font></b>
+<hr WIDTH="100%">
+<center><img SRC="sess47.gif" height=330 width=369>
+<br><b>Parameters can be defined using Scilab syntax</b>
+<hr WIDTH="100%"></center>
+<b><font color="#3366FF"><font size=+1>Complete the diagram as follows</font></font></b>
+<br>
+<hr WIDTH="100%">
+<center><img SRC="sess46.gif" height=481 width=612>
+<br><b>The dimensions of input output vectors are compatible</b>
+<hr WIDTH="100%"></center>
+<b><i><font size=+1>Ready to go on?</font></i></b>
+<table BORDER COLS=1 WIDTH="100%" NOSAVE >
+<tr>
+<td>&nbsp;Yes, <blink><font size=+1><a href="session5.html">I am ready
+for Session 5</a></font></blink></td>
+</tr>
+
+<tr>
+<td>&nbsp;No, <font size=+1><a href="tutorial.html">I want to go back</a></font></td>
+</tr>
+</table>
+
+<hr><b>For more information about Scicos, send an e-mail to Doctor Scilab:
+<u><a href="mailto:Scilab@inria.fr">Scilab@inria.fr</a></u></b>
+<center>
+<hr>
+<br>&nbsp;
+<p><font size=-1>For suggestions about this Web server, send an e-mail
+to <b><a href="mailto:Scilab@inria.fr">Scilab@inria.fr</a></b></font></center>
+
+<p><br>
+</body>
+</html>

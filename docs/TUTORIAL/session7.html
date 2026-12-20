@@ -1,0 +1,157 @@
+<HTML>
+<HEAD>
+   <META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+   <META NAME="GENERATOR" CONTENT="Mozilla/4.04 [en] (X11; I; Linux 2.0.32 i586) [Netscape]">
+   <TITLE>Scicos Home Page</TITLE>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</HEAD>
+<BODY TEXT="#000000" BGCOLOR="#C0C0C0" LINK="#0000FF" VLINK="#FF6666" ALINK="#FF0000" BACKGROUND="back2.gif" NOSAVE>
+
+<UL>
+<CENTER>
+<H1>
+<FONT SIZE=+4>Scicos tutorial</FONT></H1></CENTER>
+</UL>
+&nbsp;
+<CENTER>
+<H2>
+<B><U><FONT COLOR="#3366FF"><FONT SIZE=+3>Session 7: What is this </FONT></FONT><TT><FONT COLOR="#FF0000"><FONT SIZE=+4>Event
+Clock</FONT></FONT></TT><FONT COLOR="#3366FF"><FONT SIZE=+3>?</FONT></FONT></U></B></H2></CENTER>
+<B>We have seen that an Event Clock is an essential element of any Scicos
+diagram. Contrary to what it may seem, an Event Clock is not a Basic Scicos
+block. It is a compiled Super Block. In many respects, a compliled Super
+Block resembles a Basic block, that is why we use the term block or Scicos
+block to designate both of them.</B><B></B>
+
+<P><B>So far we have seen that a Basic block can generate output activation
+signals, we have in particular seen the case of Synchro blocks. The output
+activation signal of a Synchro block is not delayed with respect to its
+activation time (i.e. when it is activated by an event, it generates an
+event without delay; it just routes the event). But Baisc blocks in Scicos
+can also generate delayed events. It is exactly this feature which is used
+to construct an Event Clock.</B>
+<HR WIDTH="100%">
+<BR><B><FONT COLOR="#3366FF"><FONT SIZE=+1>Construct the following diagram
+by copying blocks from the palettes</FONT></FONT></B>
+<BR>&nbsp;&nbsp;&nbsp; <B>The <TT><FONT COLOR="#FF0000"><FONT SIZE=+1>Delay</FONT></FONT></TT>
+block (or more specifically the event delay block) is found in the <TT><FONT COLOR="#FF0000"><FONT SIZE=+1>Events</FONT></FONT></TT>
+palette.</B>
+<BR>
+<HR WIDTH="100%">
+<CENTER><IMG SRC="sess71.gif" HEIGHT=481 WIDTH=612></CENTER>
+
+<CENTER><B>Constructing an event clock using basic blocks</B>
+<HR WIDTH="100%"></CENTER>
+The <TT><FONT COLOR="#FF0000"><FONT SIZE=+1>Delay </FONT></FONT></TT>block
+has two parameters. The first one determines the delay between the incoming
+and the outgoing event, and the second determines the initial event firing
+(prescheduled). If the initial firing time is set to a negative value,
+then the block does not initially generate an event. This of course would
+mean that in the above situation, the diagram remains frozen in time. In
+other situations however, no presecheduling of output event&nbsp; may be
+desirable.&nbsp;
+<HR WIDTH="100%">
+<BR><B><FONT COLOR="#3366FF"><FONT SIZE=+1>Set block parameters (delay=1
+and initial firing time=5) and simulate</FONT></FONT></B>
+<BR><B><FONT COLOR="#000000">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; The result
+is the following. Note that the looped-back </FONT><TT><FONT COLOR="#FF0000"><FONT SIZE=+2>Delay</FONT></FONT></TT><FONT COLOR="#000000">
+block behaves just like an </FONT><TT><FONT COLOR="#FF0000"><FONT SIZE=+2>Event</FONT></FONT></TT><FONT COLOR="#000000">
+</FONT><TT><FONT COLOR="#FF0000"><FONT SIZE=+2>Clock</FONT></FONT></TT><FONT COLOR="#000000">.</FONT></B>
+<HR WIDTH="100%">
+<CENTER><IMG SRC="sess72.gif" HEIGHT=431 WIDTH=612></CENTER>
+
+<CENTER><B>The <TT><FONT COLOR="#FF0000"><FONT SIZE=+1>Event Scope </FONT></FONT></TT>display</B></CENTER>
+
+<CENTER>
+<HR WIDTH="100%"></CENTER>
+Now let us construct a block from our event clock.
+<HR WIDTH="100%">
+<BR><B><FONT COLOR="#3366FF"><FONT SIZE=+1>Modify the diagram as follows</FONT></FONT></B>
+<BR>
+<HR WIDTH="100%">
+<CENTER><IMG SRC="sess73.gif" HEIGHT=474 WIDTH=612></CENTER>
+
+<CENTER><B>This diagram cannot be simulated</B></CENTER>
+
+<CENTER>
+<HR WIDTH="100%"></CENTER>
+
+<CENTER></CENTER>
+The above diagram is not a Scicos diagram, it is more like the inside of
+a Super Block. But our intention here is not to simulate but to convert
+this into to a block, i.e., to compile the Super Block.&nbsp;
+<HR WIDTH="100%">
+<BR><B><FONT SIZE=+1><FONT COLOR="#3366FF">Save as </FONT><FONT COLOR="#FF0000">Interfacing
+(GUI) function</FONT><FONT COLOR="#3366FF"> under the name </FONT><FONT COLOR="#FF0000">myclk</FONT></FONT></B>
+<BR><B><FONT COLOR="#000000">&nbsp;&nbsp;&nbsp; This can be done using
+the </FONT><TT><FONT COLOR="#FF0000"><FONT SIZE=+1>Save as Interf. Func.</FONT></FONT></TT><FONT COLOR="#000000">
+in the </FONT><TT><FONT COLOR="#FF0000"><FONT SIZE=+1>Diagram</FONT></FONT></TT><FONT COLOR="#000000">
+menu.</FONT></B>
+<BR><B><FONT COLOR="#000000">&nbsp;&nbsp;&nbsp; Each block in Scicos has
+an Interfacing (or GUI) function. This Scilab function determines all the
+properties of the block (size, color, parameters, user interface, initial
+condition,...) and the name of the </FONT><FONT COLOR="#FF0000">computational
+function </FONT><FONT COLOR="#000000">which defines the mathematical properties
+of the block (for example it computes the output from the input). The computational
+function is usually written in C or fortran for simulation efficiency,
+but it can also be written in Scilab.&nbsp; The interfacing function is
+always a Scilab function.</FONT></B><B></B>
+
+<P><B>&nbsp;&nbsp;&nbsp; Saving the diagram,&nbsp; as a<FONT COLOR="#000000">n
+Interfacing function, creates the interfacing function associated with
+a block which would include the diagram. The number of inputs and outputs
+of the block are determined by the number of input output ports in the
+diagram (both regular and activation), etc...</FONT></B>
+<BR>
+<HR WIDTH="100%">
+<BR><B><FONT COLOR="#3366FF"><FONT SIZE=+1>Load the new block in an empty
+diagram</FONT></FONT></B>
+<BR><B><FONT COLOR="#3366FF"><FONT SIZE=+1>&nbsp;&nbsp;&nbsp; </FONT></FONT><FONT COLOR="#000000">Use
+the button </FONT><TT><FONT COLOR="#FF0000"><FONT SIZE=+1>Add new block</FONT></FONT></TT><FONT COLOR="#000000">
+of the </FONT><TT><FONT COLOR="#FF0000"><FONT SIZE=+1>Edit</FONT></FONT></TT><FONT COLOR="#000000">
+menu.</FONT></B>
+<HR WIDTH="100%">
+<CENTER><IMG SRC="sess74.gif" HEIGHT=474 WIDTH=612></CENTER>
+
+<CENTER><B>This is a custom made event clock</B></CENTER>
+
+<CENTER>
+<HR WIDTH="100%"></CENTER>
+The parameters of a compiled Super Block block are just the union of all
+the parameters of the blocks within it. When compiling the Super Block,
+the Interfacing function is generated in such way that when the block is
+clicked upon after open/set, the parameters of the blocks within the Super
+Block can be set one after the other. In some cases that can be tedious.
+To customize the user interface, the Interfacing function should be edited
+manually.
+<BR>
+<HR WIDTH="100%">
+<CENTER></CENTER>
+<B><I><FONT SIZE=+1>Ready to go on?</FONT></I></B>
+<TABLE BORDER COLS=1 WIDTH="100%" NOSAVE >
+<TR>
+<TD>&nbsp;Yes, <BLINK><FONT SIZE=+1><A HREF="session8.html">I am ready
+for Session 8</A></FONT></BLINK></TD>
+</TR>
+
+<TR>
+<TD>&nbsp;No, <FONT SIZE=+1><A HREF="tutorial.html">I want to go back</A></FONT>&nbsp;</TD>
+</TR>
+</TABLE>
+
+<HR><B>For more information about Scicos, send an e-mail to Doctor Scilab:
+<U><A HREF="mailto:Scilab@inria.fr">Scilab@inria.fr</A></U></B>
+<CENTER>
+<HR></CENTER>
+
+<CENTER>&nbsp;</CENTER>
+
+<CENTER>&nbsp;</CENTER>
+
+<CENTER><FONT SIZE=-1>For suggestions about this Web server, send an e-mail
+to <B><A HREF="mailto:Scilab@inria.fr">Scilab@inria.fr</A></B></FONT></CENTER>
+&nbsp;
+<BR>&nbsp;
+</BODY>
+</HTML>

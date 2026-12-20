@@ -1,0 +1,169 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML//EN">
+<html>
+<head>
+
+
+
+  
+  
+  
+  
+  
+  
+  <title>Scicos &gt; Support</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+
+  
+  
+  
+  <link rel="stylesheet" type="text/css" href="scicos.css">
+
+
+
+  
+  
+  
+
+
+
+  
+  
+  
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+
+
+<body>
+
+
+
+<nav id="topnav">
+    <a class="brand" href="index.html"><img src="img/F-carre.svg" alt="Scicos"></a>
+    <input type="checkbox" id="navtoggle" aria-label="Menu">
+    <label for="navtoggle" class="burger">&#9776;</label>
+    <div class="links">
+      <a href="downloads.html">Download</a>
+      <a href="history.html">History</a>
+      <a href="screenshots.html">Screenshots</a>
+      <a href="documentations.html">Documentation</a>
+      <a href="reportbugs.html" class="current" aria-current="page">Support</a>
+      <a href="scicosaddtools.html">Related projects</a>
+      <a href="newbook.html">Book</a>
+    </div>
+  </nav>
+
+    <div id="mainFrame">
+<h1>Support</h1>
+
+<h2>Frequently asked questions</h2>
+<p>Answers to the most common questions about Scicos (installation, editor, compiler,
+  simulator, code generation, Modelica) are in the <a href="FAQ.html">FAQ</a>.</p>
+
+<h2>Fixes for known bugs</h2>
+<p>In some cases when a Scicos diagram containing Modelica blocks inside a Super Block
+    is edited, the simulation does not work and the following message appears in the
+    ScicosLab window:</p>
+<pre>-->I recovered from the following error:
+invalid index
+in Run_ action.
+I recovered from the following error:
+invalid index
+in Run_ action.</pre>
+<p>In this case, you can force a compilation (<b>Compile</b> in the <b>Simulate</b> menu),
+    and proceed with the simulation. To fix the problem, extract the content of the archive
+    <a href="modipar/modipar.zip">modipar.zip</a> in the ScicosLab directory
+    <b>macros/scicos</b> and restart ScicosLab.<br>
+    If you don't have write access to ScicosLab directories, simply load the
+    function <b>modipar.sci</b> (included in the zip file) using the command <b>getf</b> or
+    <b>exec</b> before launching <b>scicos</b>.</p>
+
+<h2>Test Center</h2>
+<p>The <a href="TESTS/scicos_tests/test_html_files/Scicos_Test_Diagram.html">Test Center</a>
+  presents the Scicos test diagrams and their simulation results.</p>
+
+<h2>To report a bug</h2>
+<ol>
+  <li>Upgrade your Scicos to its <a href="downloads.html">newest version</a></li>
+  <li>Check that the bug exists in the newest version of Scicos</li>
+  <li>Check whether the bug has been discussed on the <a href="FAQ.html">FAQ page</a>
+    and search <a href="http://groups.google.com/group/comp.soft-sys.math.scilab">comp.soft-sys.math.scilab</a></li>
+  <li>Report the bug by sending an email to <a href="mailto:scicos@inria.fr">scicos@inria.fr</a>;
+    please include:
+    <ul>
+      <li>ScicosLab version number</li>
+      <li>Operating system</li>
+      <li>Scicos diagram to reproduce the bug</li>
+    </ul>
+  </li>
+</ol>
+
+<h2 id="contribute">How to contribute</h2>
+<ul>
+  <li>The preferred way to contribute to Scicos is to:
+    <ol>
+      <li>Prepare a project plan</li>
+      <li>Post it to the Scilab newsgroup
+        <a href="http://groups.google.com/group/comp.soft-sys.math.scilab">comp.soft-sys.math.scilab</a></li>
+      <li>Receive feedback for your project and possibly assistance</li>
+      <li>Coordinate development with
+        <a href="mailto:scicos@inria.fr">Ramine Nikoukhah</a></li>
+    </ol>
+  </li>
+  <li>Contributions are especially sought to develop:
+    <ul>
+      <li>A signal processing toolbox</li>
+      <li>Other specialized toolboxes</li>
+      <li>More interfaces to I/O cards and devices</li>
+      <li>Tools to import models from other software</li>
+    </ul>
+  </li>
+</ul>
+
+<p><a href="mailto:scicos@inria.fr" class="main" id="Readmore">&gt;&gt; Report bugs to &lt;scicos@inria.fr&gt;</a></p>
+</div>
+
+<hr>
+<table width="99%">
+
+
+
+  <tbody>
+
+
+
+    <tr class="footer">
+
+
+
+      <td><img src="img/logoInria.svg" alt="Inria" style="height: 40px; width: auto"></td>      <td><b>Webmaster:</b> <a href="mailto:scicos@inria.fr">
+Francois.delebecque@inria.fr</a></td>
+
+
+
+      <td>Copyright &copy; 1994-2011. INRIA.<br>
+Scicos is an INRIA product. </td>
+
+
+
+      <td>Designer &amp; Co-editor: Thomas Netter</td>
+
+
+
+    </tr>
+
+
+
+  
+  
+  
+  </tbody>
+</table>
+
+
+
+</body>
+</html>

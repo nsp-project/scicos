@@ -1,0 +1,648 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN">
+<html>
+<head>
+
+
+
+
+
+
+
+  
+
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <title>Scicos &gt; Scicos Modelica</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+  <link rel="stylesheet" type="text/css" href="scicos.css">
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+
+
+<body>
+
+
+
+
+
+
+
+
+<nav id="topnav">
+    <a class="brand" href="index.html"><img src="img/F-carre.svg" alt="Scicos"></a>
+    <input type="checkbox" id="navtoggle" aria-label="Menu">
+    <label for="navtoggle" class="burger">&#9776;</label>
+    <div class="links">
+      <a href="downloads.html">Download</a>
+      <a href="history.html">History</a>
+      <a href="screenshots.html">Screenshots</a>
+      <a href="documentations.html" class="current" aria-current="page">Documentation</a>
+      <a href="reportbugs.html">Support</a>
+      <a href="scicosaddtools.html">Related projects</a>
+      <a href="newbook.html">Book</a>
+    </div>
+  </nav>
+
+    <div id="mainFrame">
+<h1><a name="top"></a>Modelica integration inside Scilab&nbsp;</h1>
+
+
+
+
+
+
+
+
+
+<div class="intro">
+<p><a href="https://www.modelica.org/"><img alt="" src="ScicosModelica/Formation/Images/ELtoolbox.bmp" style="border: 0px solid ; width: 505px; height: 290px;"></a><big>Scicos
+includes a&nbsp;compiler for a subset of Modelica language. This
+subset covers most continous-time parts of the Modelica language
+and a minimum support for the discrete parts. Currently, this compiler
+does not&nbsp;cover index reduction and initial equations.</big></p>
+
+
+
+
+
+
+<p><big>The main <a href="http://www.modelica.org/">Modelica web site</a><span style="text-decoration: underline;"></span></big></p>
+
+
+
+
+
+
+
+
+<p><big><span style="font-weight: bold;">Scilab/Scicos Modelica presentations and articles</span>:</big></p>
+
+
+
+
+
+
+<ul>
+
+  <li><big><a href="ScicosModelica/Formation/Documentation/Introduction%20to%20Modelica.pdf">Using Modelica under Scilab/Scicos</a></big></li>
+
+  <li><big>Scicos and Modelica (<a href="ScicosModelica/Formation/Documentation/scicos-modelica.ppt">PPT</a>&nbsp;, <a href="ScicosModelica/Formation/Documentation/scicos-modelica.pdf">PDF</a> )</big></li>
+
+  <li><big><a href="ScicosModelica/Formation/Documentation/causal_acausal.pdf">System simulation with Modelica</a></big></li>
+
+  <li><big>"SCICOS: a general purpose modeling and simulation environment"</big><big> </big><big><a href="ScicosModelica/Formation/Documentation/Session4c2.pdf">article</a></big></li>
+  <li><big>&nbsp;Articles and papers published <a href="scicosmodelicaref.html">here</a>.</big></li>
+
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<big><br>
+Electrical and thermo-hydraulic&nbsp;examples and demo <a href="ScicosModelica/Formation/Thermo_net5.rar">here</a>.</big><br>
+<big>&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp; &nbsp; </big><br>
+
+
+
+
+
+
+
+<br>
+
+
+
+
+
+
+
+<br>
+
+
+
+
+
+
+
+<p style="text-align: center;"><img style="width: 650px; height: 371px;" alt="" src="ScicosModelica/Formation/Images/Transis.bmp"></p>
+
+
+
+
+
+<big>
+
+Complete electronics circuits with active components can be modeled and simulated using the Scicos internal Modelica support.</big><br>
+
+
+
+
+
+
+
+<br>
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+<div style="text-align: center;"><br>
+
+
+
+
+
+
+
+<br>
+
+
+
+
+
+
+
+<br>
+
+
+
+
+
+
+
+<br>
+
+
+
+
+
+
+
+<br>
+
+
+
+
+
+
+
+<br>
+
+
+
+
+
+
+
+<br>
+
+
+
+
+
+
+
+<br>
+
+
+
+
+
+
+
+<br>
+
+
+
+
+
+
+
+<br>
+
+
+
+
+
+
+
+<br>
+
+
+
+
+
+
+
+<br>
+
+
+
+
+
+
+
+<br>
+
+
+
+
+
+
+
+<div style="text-align: center;"><img style="width: 655px; height: 468px;" alt="" src="ScicosModelica/Formation/Images/THtoolbox.bmp"><br>
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<br>
+
+
+
+
+
+
+
+
+<div style="text-align: center;">&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; Electro/Hydraulic Components Palette<br>
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<br>
+
+
+
+
+
+
+
+
+<br>
+
+
+
+
+
+
+
+
+<br>
+
+
+
+
+
+
+
+
+<br>
+
+
+
+
+
+
+
+
+<br>
+
+
+
+
+
+
+
+
+<br>
+
+
+
+
+
+
+
+
+<br>
+
+
+
+
+
+
+
+
+<br>
+
+
+
+
+
+
+
+
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+&nbsp;<br>
+
+
+
+
+
+
+
+<br>
+
+
+
+
+
+
+
+<br>
+
+
+
+
+
+
+
+&nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+&nbsp; &nbsp; &nbsp;<br>
+
+
+
+
+
+
+
+
+<br>
+
+
+
+
+
+
+
+<br>
+
+
+
+
+
+
+
+<br>
+
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<hr>
+<table width="99%">
+
+
+
+
+
+
+
+
+  <tbody>
+
+
+
+
+
+
+
+
+    <tr class="footer">
+
+
+
+
+
+
+
+
+      <td><img src="img/logoInria.svg" alt="Inria" style="height: 40px; width: auto"></td>      <td><b>Webmaster:</b> <a href="mailto:scicos@inria.fr">
+Francois.delebecque@inria.fr</a></td>
+
+
+
+
+
+
+
+
+      <td>Copyright &copy; 1994-2011. INRIA.<br>
+
+
+
+
+
+
+
+
+Scicos is an INRIA product. </td>
+
+
+
+
+
+
+
+
+      <td>Designer &amp; Co-editor: Thomas Netter</td>
+
+
+
+
+
+
+
+
+    </tr>
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+  </tbody>
+</table>
+
+
+
+
+
+
+
+
+</body>
+</html>

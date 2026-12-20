@@ -1,0 +1,156 @@
+<HTML>
+<HEAD>
+   <META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+   <META NAME="GENERATOR" CONTENT="Mozilla/4.04 [en] (X11; I; Linux 2.0.32 i586) [Netscape]">
+   <TITLE>Scicos Home Page</TITLE>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</HEAD>
+<BODY TEXT="#000000" BGCOLOR="#C0C0C0" LINK="#0000FF" VLINK="#FF6666" ALINK="#FF0000" BACKGROUND="back2.gif" NOSAVE>
+
+<UL>
+<CENTER>
+<H1>
+<FONT SIZE=+4>Scicos tutorial</FONT></H1></CENTER>
+</UL>
+&nbsp;
+<CENTER>
+<H2>
+<B><U><FONT COLOR="#3366FF"><FONT SIZE=+3>Session 8: Defining new Scicos
+blocks</FONT></FONT></U></B></H2></CENTER>
+<B>To define a new block, two functions are required. The first one is
+the <FONT COLOR="#FF0000">Interfacing function</FONT> (or GUI function)
+which determines the graphical properties, parameters, ..., and the name
+of the <FONT COLOR="#FF0000">computational function</FONT>. And the computational
+function which performs the computations required during simulation. The
+Interfacing function must be a Scilab function, the computational function
+can be in C, fortran or Scilab language.</B><B></B>
+
+<P><B>How these functions can be defined is discussed in&nbsp;</B> <FONT COLOR="#FF0000">Inside
+Scicos</FONT><B>. Here we look at a couple of ways of defining new
+blocks on-line. In these cases, a canonincal Interfacing function is used.</B><B></B>
+
+<P><B>We have seen one way of defining new blocks: compiling a Super Block.
+If the block is just an <FONT COLOR="#33CC00">immediate funcition </FONT>(it
+does not have any state) and has no input or output activation ports, then
+it can be realized using <TT><FONT COLOR="#FF0000"><FONT SIZE=+1>C </FONT></FONT></TT>or
+<TT><FONT COLOR="#FF0000"><FONT SIZE=+1>Fortran</FONT></FONT></TT> block
+in <TT><FONT COLOR="#FF0000"><FONT SIZE=+1>Others </FONT></FONT></TT>palette.
+These blocks allow for online definition of the computational function
+respectively in C and fortran language.</B>
+<HR WIDTH="100%">
+<BR><B><FONT COLOR="#3366FF"><FONT SIZE=+1>Copy </FONT></FONT><TT><FONT COLOR="#FF0000"><FONT SIZE=+2>Fortran</FONT></FONT></TT><FONT COLOR="#3366FF"><FONT SIZE=+1>
+block from the </FONT></FONT><TT><FONT COLOR="#FF0000"><FONT SIZE=+2>Others
+</FONT></FONT></TT><FONT COLOR="#3366FF"><FONT SIZE=+1>palette</FONT></FONT></B>
+<BR>
+<HR WIDTH="100%">
+<CENTER><IMG SRC="sess81.gif" HEIGHT=474 WIDTH=612></CENTER>
+
+<CENTER><B>Fortran block allow online definition of computational function</B>
+<HR WIDTH="100%"></CENTER>
+In order to use this block, you must have a f<B>ortran compiler </B>or
+an <B>f2c</B>. On <B>MS</B> <B>Windows</B>, you need <B>Visual C++</B>,
+f2c is included in&nbsp;&nbsp; the Scilab package.
+<HR WIDTH="100%">
+<BR><B><FONT COLOR="#3366FF"><FONT SIZE=+1>Click on the block after selecting
+</FONT></FONT><TT><FONT COLOR="#FF0000"><FONT SIZE=+2>Open/Set </FONT></FONT></TT><FONT COLOR="#3366FF"><FONT SIZE=+1>in
+</FONT></FONT><TT><FONT COLOR="#FF0000"><FONT SIZE=+2>Object </FONT></FONT></TT><FONT COLOR="#3366FF"><FONT SIZE=+1>menu</FONT></FONT></B>
+<BR><B><FONT COLOR="#000000">&nbsp;&nbsp;&nbsp;&nbsp; You can now specify
+input-output port sizes, block parameters and the name of the fortran function
+to be used for computational function.</FONT></B>&nbsp;
+<HR WIDTH="100%">
+<CENTER><IMG SRC="sess82.gif" HEIGHT=284 WIDTH=393></CENTER>
+
+<CENTER><B>This block will have 3 scalar inputs and 1 scalar output. forty
+will be the name of computational function</B></CENTER>
+
+<CENTER>
+<HR WIDTH="100%"></CENTER>
+Scicos now generates the synopsis of forty (calling sequence and the declarations)
+<HR WIDTH="100%">
+<CENTER><IMG SRC="sess83.gif" HEIGHT=326 WIDTH=480></CENTER>
+
+<CENTER><B>The above is automatically generated</B></CENTER>
+
+<CENTER>
+<HR WIDTH="100%"></CENTER>
+The function can now be defined by typing any number of fortran expressions
+in the above Dialog Panel.
+<BR>
+<HR WIDTH="100%">
+<BR><B><FONT COLOR="#3366FF"><FONT SIZE=+1>Modify the text as follows</FONT></FONT></B>
+<BR>
+<HR WIDTH="100%">
+<CENTER><IMG SRC="sess84.gif" HEIGHT=326 WIDTH=480></CENTER>
+
+<CENTER><B>The complete fortran computational function</B></CENTER>
+
+<CENTER>
+<HR WIDTH="100%"></CENTER>
+After clicking on the OK button, forty is compiled and linked automatically,
+and we are back to Scicos' main window.
+<HR WIDTH="100%">
+<BR><B><FONT COLOR="#3366FF"><FONT SIZE=+1>Click on OK to get back to the
+diagram</FONT></FONT></B>
+<BR><B><FONT COLOR="#3366FF"><FONT SIZE=+1>&nbsp;&nbsp;&nbsp; </FONT></FONT><FONT COLOR="#000000">The
+block has now the correct number of input and output&nbsp; ports. It can
+be used to in the construction of the diagram.&nbsp;</FONT></B>&nbsp;
+<HR WIDTH="100%">
+<CENTER><IMG SRC="sess85.gif" HEIGHT=473 WIDTH=612></CENTER>
+
+<CENTER><B>The block is now ready to be used</B></CENTER>
+
+<CENTER>
+<HR WIDTH="100%"></CENTER>
+<B>Saving the diagram that contains this block saves the source of the
+fortran function. When this diagram is loaded later in Scicos, the compilation
+and incremental linking is done automatically if needed. The icon of the
+block can of course be changed using Icon in Object menu.</B>
+<CENTER>
+<HR WIDTH="100%"><IMG SRC="sess86.gif" HEIGHT=196 WIDTH=479></CENTER>
+
+<CENTER><B>Original Icon</B></CENTER>
+
+<CENTER><IMG SRC="sess87.gif" HEIGHT=196 WIDTH=581></CENTER>
+
+<CENTER><B>New Icon</B></CENTER>
+
+<CENTER>
+<HR WIDTH="100%"></CENTER>
+
+<CENTER><IMG SRC="sess88.gif" HEIGHT=473 WIDTH=612></CENTER>
+
+<CENTER>
+<HR WIDTH="100%"></CENTER>
+The C block works exactly the same way except that the C language is used
+instead of fortran. As for Scifunc block, same thing except that Scilab
+expressions are used. In the case of Scifunc, the block can even have discrete
+and continuous states.&nbsp;
+<HR WIDTH="100%">
+<BR><B><I><FONT SIZE=+1>Ready to go on?</FONT></I></B>
+<TABLE BORDER COLS=1 WIDTH="100%" NOSAVE >
+<TR>
+<TD>&nbsp;Yes, <BLINK><FONT SIZE=+1><A HREF="session9.html">I am ready
+for Session 9</A></FONT></BLINK></TD>
+</TR>
+
+<TR>
+<TD>&nbsp;No, <FONT SIZE=+1><A HREF="tutorial.html">I want to go back</A></FONT>&nbsp;</TD>
+</TR>
+</TABLE>
+
+<HR><B>For more information about Scicos, send an e-mail to Doctor Scilab:
+<U><A HREF="mailto:Scilab@inria.fr">Scilab@inria.fr</A></U></B>
+<CENTER>
+<HR></CENTER>
+
+<CENTER>&nbsp;</CENTER>
+
+<CENTER>&nbsp;</CENTER>
+
+<CENTER><FONT SIZE=-1>For suggestions about this Web server, send an e-mail
+to <B><A HREF="mailto:Scilab@inria.fr">Scilab@inria.fr</A></B></FONT></CENTER>
+&nbsp;
+<BR>&nbsp;
+</BODY>
+</HTML>

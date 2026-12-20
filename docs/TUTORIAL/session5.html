@@ -1,0 +1,139 @@
+<HTML>
+<HEAD>
+   <META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+   <META NAME="GENERATOR" CONTENT="Mozilla/4.04 [en] (X11; I; Linux 2.0.32 i586) [Netscape]">
+   <TITLE>Scicos Home Page</TITLE>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</HEAD>
+<BODY TEXT="#000000" BGCOLOR="#C0C0C0" LINK="#0000FF" VLINK="#FF6666" ALINK="#FF0000" BACKGROUND="back2.gif" NOSAVE>
+
+<UL>
+<CENTER>
+<H1>
+<FONT SIZE=+4>Scicos tutorial</FONT></H1></CENTER>
+</UL>
+&nbsp;
+<CENTER>
+<H2>
+<B><U><FONT COLOR="#3366FF"><FONT SIZE=+3>Session 5: discrete systems and
+inheritance</FONT></FONT></U></B></H2></CENTER>
+<B>We have already encountered discrete-time blocks. A block is discrete
+if it is activated by events and thus generates a piece-wise constant signal.
+These events need not be evenly spaced in time. Diagrams can be made solely
+based on discrete blocks.</B>
+<HR WIDTH="100%">
+<BR><B><FONT COLOR="#3366FF"><FONT SIZE=+1>Construct the following diagram
+by copying blocks from the palettes</FONT></FONT></B>
+<HR WIDTH="100%">
+<CENTER><IMG SRC="sess51.gif" HEIGHT=470 WIDTH=612></CENTER>
+
+<CENTER><B>Purely discrete Scicos diagram</B>
+<HR WIDTH="100%"></CENTER>
+The <TT><FONT COLOR="#FF0000"><FONT SIZE=+1>1/z</FONT></FONT></TT> (discrete
+delay) is a shift register. Everytime this block receives an event (is
+activated) it copies its internal state to its output and copies its input
+into its internal state. This diagram is then a counter; at every <FONT COLOR="#FF0000">Clock</FONT>
+event, the state of the register is increased by 1. In the case of discrete
+signals, it is natural that the&nbsp; <TT><FONT COLOR="#FF0000"><FONT SIZE=+1>Scope</FONT></FONT></TT>
+displays the signal using symbols and not a continuous line. This can be
+done by changing&nbsp; <TT><FONT COLOR="#FF0000"><FONT SIZE=+1>Scope</FONT></FONT></TT>
+parameters.&nbsp;
+<HR WIDTH="100%">
+<BR><B><FONT COLOR="#3366FF"><FONT SIZE=+1>Simulate</FONT></FONT></B>
+<BR><B><FONT COLOR="#000000">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; The simulation
+result for </FONT><TT><FONT COLOR="#FF0000"><FONT SIZE=+1>Clock </FONT></FONT></TT><FONT COLOR="#000000">period
+of 2 is given below.&nbsp;</FONT></B>
+<HR WIDTH="100%">
+<CENTER><IMG SRC="sess52.gif" HEIGHT=431 WIDTH=606></CENTER>
+
+<CENTER><B>The Scope display</B></CENTER>
+
+
+<P>Note that the blocks of this diagram are activated only at event times
+(except for the constant 1 block which is only activated once at initialization).
+The <FONT COLOR="#FF0000">Plus</FONT> (+) block is not explicitely activated
+by an activation signal, but it <B>inherits </B>its activation times from
+its input signals, and in particular the <FONT COLOR="#FF0000">Plus</FONT>
+(+) block in this case. In general, a block with no input activation ports
+is either active permanently if it is <B>time-dependent </B>or it inherits
+its activation times from its input signals.&nbsp; In this latter case,
+its activation times are the union of the activation times of its input
+signals. As for time-dependent blocks, we have already seen the <TT><FONT COLOR="#FF0000"><FONT SIZE=+1>sinusoid
+generator</FONT></FONT></TT>. These blocks, even if they have inputs, they
+don't inherit from them; they simply are always active.
+<CENTER>
+<HR WIDTH="100%"></CENTER>
+<B><FONT COLOR="#3366FF"><FONT SIZE=+1>Modify the diagram as follows</FONT></FONT></B>
+<BR><B><FONT COLOR="#000000">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; The </FONT><TT><FONT COLOR="#FF0000"><FONT SIZE=+1>Scope</FONT></FONT></TT><FONT COLOR="#000000">
+block can also inherit its activations times. The input activation port
+of this block can be removed by setting the corresponding block parameter.
+Note that this input should not be connected when the port is removed.
+The simulation result in this case is identical to the previous case.&nbsp;</FONT></B>
+<HR WIDTH="100%">
+<CENTER><IMG SRC="sess53.gif" HEIGHT=478 WIDTH=612></CENTER>
+
+<CENTER><B>In this case, the <TT><FONT COLOR="#FF0000"><FONT SIZE=+1>Scope</FONT></FONT></TT>
+inherits its activation times</B></CENTER>
+
+<CENTER><B></B></CENTER>
+
+<CENTER>
+<HR WIDTH="100%"></CENTER>
+<B><FONT COLOR="#3366FF"><FONT SIZE=+1>Modify the diagram as follows</FONT></FONT></B>
+<BR><B><FONT COLOR="#000000">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; To see the
+inheritance mechanism, two independent event sources are included in the
+diagram. The period of the second clock is also set to 2 but the initial
+time is changed to .3 (from 0).</FONT></B>
+<CENTER>
+<HR WIDTH="100%"><IMG SRC="sess542.gif" HEIGHT=478 WIDTH=612></CENTER>
+
+<CENTER><B>This block has two independent event clocks.</B>
+<HR WIDTH="100%"></CENTER>
+In this case, there is no risk of indeterminism because there are never
+two independent events having the same time (in which case, one can be
+fired before or after the other one). But this is based on the numerical
+values of clock parameters; changing these parameters can yield indeterminism.
+This type of diagram should be avoided, especially since similar result
+can be obtained differently as it will be seen later.&nbsp;
+<CENTER>
+<HR WIDTH="100%"></CENTER>
+<B><FONT COLOR="#3366FF"><FONT SIZE=+1>Simulate the diagram</FONT></FONT><FONT COLOR="#000000"></FONT></B>
+<BR><B><FONT COLOR="#000000">&nbsp;&nbsp;&nbsp; Note that the activation
+times of the </FONT><TT><FONT COLOR="#FF0000"><FONT SIZE=+1>Scope</FONT></FONT></TT><FONT COLOR="#000000">
+is the union of the activation times of the two registers, i.e., the union
+of all the event times generated by the two </FONT><TT><FONT COLOR="#FF0000"><FONT SIZE=+1>event
+clock</FONT></FONT></TT><FONT COLOR="#000000">'s.</FONT></B>
+<HR WIDTH="100%">
+<CENTER><IMG SRC="sess55.gif" HEIGHT=431 WIDTH=612></CENTER>
+
+<CENTER><B><TT><FONT COLOR="#FF0000"><FONT SIZE=+1>Scope </FONT></FONT></TT>is
+activated at times 2n and 2n+.3, n=0,1,2,...</B>
+<HR WIDTH="100%"></CENTER>
+<B><I><FONT SIZE=+1>Ready to go on?</FONT></I></B>
+<TABLE BORDER COLS=1 WIDTH="100%" NOSAVE >
+<TR>
+<TD>&nbsp;Yes, <BLINK><FONT SIZE=+1><A HREF="session6.html">I am ready
+for Session 6</A></FONT></BLINK></TD>
+</TR>
+
+<TR>
+<TD>&nbsp;No, <FONT SIZE=+1><A HREF="tutorial.html">I want to go back</A></FONT>&nbsp;</TD>
+</TR>
+</TABLE>
+
+<HR><B>For more information about Scicos, send an e-mail to Doctor Scilab:
+<U><A HREF="mailto:Scilab@inria.fr">Scilab@inria.fr</A></U></B>
+<CENTER>
+<HR></CENTER>
+
+<CENTER>&nbsp;</CENTER>
+
+<CENTER>&nbsp;</CENTER>
+
+<CENTER><FONT SIZE=-1>For suggestions about this Web server, send an e-mail
+to <B><A HREF="mailto:Scilab@inria.fr">Scilab@inria.fr</A></B></FONT></CENTER>
+&nbsp;
+<BR>&nbsp;
+</BODY>
+</HTML>

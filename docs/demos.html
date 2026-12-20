@@ -1,0 +1,232 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML//EN">
+<html>
+<head>
+
+  
+  
+  <title>Scicos &gt; Demos</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  
+  <link rel="stylesheet" type="text/css" href="scicos.css">
+
+  
+
+  
+
+  
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+
+
+<body>
+
+<nav id="topnav">
+    <a class="brand" href="index.html"><img src="img/F-carre.svg" alt="Scicos"></a>
+    <input type="checkbox" id="navtoggle" aria-label="Menu">
+    <label for="navtoggle" class="burger">&#9776;</label>
+    <div class="links">
+      <a href="downloads.html">Download</a>
+      <a href="history.html">History</a>
+      <a href="screenshots.html" class="current" aria-current="page">Screenshots</a>
+      <a href="documentations.html">Documentation</a>
+      <a href="reportbugs.html">Support</a>
+      <a href="scicosaddtools.html">Related projects</a>
+      <a href="newbook.html">Book</a>
+    </div>
+  </nav>
+
+    <div id="mainFrame">
+<h1>Demos</h1>
+
+<table class="mainSection">
+
+  <tbody>
+
+  <tr>
+
+    <td>
+      A few simple Scicos demos are available through the<b>
+      demos </b>menu of Scilab.<br>
+
+      You may also download <a href="examples.html">examples</a>
+      from the book <a href="book.html">Modeling and Simulation
+	in Scilab/Scicos</a>
+    </td>
+
+  </tr>
+
+  <tr>
+    </tr>
+
+  <tr class="mainSectionTitle">
+
+    <td colspan="1"><b><a name="SystemObserver" class="mainSectionTitle">System-Observer demo</a></b>
+    </td>
+
+  </tr>
+
+  <tr>
+
+    <td width="500"> 
+      <b>Start demo:</b> The System-Observer demo is
+      viewable by clicking in the main Scilab window on
+      Demos--&gt;Scicos--&gt;System-Observer.cosf.<br>
+
+      <br>
+
+      <b>Super Blocks:</b> One may click on the various blocks to see
+      how they are defined. Now click on one of the Super Blocks. You
+      see it contains a Continuous-Time Linear State-Space block, also known
+      as <a href="CLSS.htm">CLSS</a>.
+      If you now click on it, a window opens up where you
+      see how the corresponding matrices are defined. It turns out the
+      matrices are defined by symbolic parameters (Scilab variables) A and B.
+      Symbolic parameters are defined in the context of the diagram. Click
+      [Cancel] and then close the
+      previous window (entitled "System").<br>
+
+      <br>
+
+      <b>Diagram context:</b> In the System-Observer window click on
+      Edit--&gt;Context. This is where the symbolic parameters are
+      defined.<br>
+
+      <br>
+
+      <b>Run simulation:</b> Click on Simulate--&gt;Run<br>
+
+      <br>
+
+      <b>Source code:</b> The Scicos diagrams for all the demos are in
+      the directory $SCI/demos/scicos/<br>
+
+    </td>
+
+    <td></td>
+
+  </tr>
+
+  <tr>
+
+    <td colspan="2"> <img alt="Snapshot of system-observer demo" src="img/demos/SystemObserver.png"> </td>
+
+    </tr>
+
+  
+  </tbody>
+</table>
+
+<br>
+
+  
+<table class="mainSection">
+
+  <tbody>
+
+    <tr class="mainSectionTitle">
+
+      <td><b><a name="RTAI" class="mainSectionTitle">Scicos
+&amp; RTAI-Lab demo<br>
+
+      </a></b></td>
+
+    </tr>
+
+    <tr>
+
+      <td width="500"> <b>RTAI-Lab</b> is
+a palette of blocks and
+programs that allow you to design models that can be compiled for the <a href="http://www.rtai.org">RTAI</a> real-time patch to the Linux
+operating system. <br>
+
+A Linux kernel that is patched with RTAI (Real-Time Application
+Interface) can run <em>hard real-time</em> programs. <em>Hard-real
+time</em> is essential to control systems where timing precision must
+be guaranteed with high accuracy (e.g. instruments, robots, etc.). <br>
+
+      <b><br>
+
+RTAI-Lab</b> is not distributed within the Scilab/Scicos
+package. The <b>RTAI-Lab</b> source code can be found within the RTAI
+distribution in directory $RTAI/rtai-lab. It contains both Scilab and
+Matlab subdirectories.<br>
+
+The snapshot shows:<br>
+
+      <br>
+
+      
+      <ul>
+
+        <li>Part of the <a href="palettes.html#RTAI-Lib">RTAI-Lib
+palette</a>, which includes real-time sources, sinks, and interfaces to
+acquisition cards using <a href="http://www.comedi.org">Comedi</a>. </li>
+
+        <li>Part of a model that interfaces to a device with 6
+sensors. This model can be compiled directly from within Scicos into a
+real-time executable.</li>
+
+        <li>The <b>xrtailab / RTAI-Lab Graphical User Interface</b>
+program that connects with the real-time executable. In this case we
+are displaying only 2 data sources on the Scope and one source on the
+meter.</li>
+
+      
+      </ul>
+
+      </td>
+
+    </tr>
+
+    <tr>
+
+      <td colspan="2"> <img alt="Snapshot of Scicos with RTAI-Lab" src="img/demos/RTAI-LabDemo.png"> </td>
+
+    </tr>
+
+    <tr>
+
+      <td align="left"> <br>
+
+      <a href="index.html" class="main" id="Readmore">&lt;&lt; Go to
+Scicos homepage</a> </td>
+
+      <td><br>
+
+      </td>
+
+    </tr>
+
+  
+  </tbody>
+</table>
+
+</div>
+
+<hr>
+<table width="99%">
+
+  <tbody>
+
+    <tr class="footer">
+
+      <td><img src="img/logoInria.svg" alt="Inria" style="height: 40px; width: auto"></td>      <td><b>Webmaster:</b> <a href="mailto:scicos@inria.fr">
+Francois.delebecque@inria.fr</a></td>
+
+      <td>Copyright &copy; 1989-2006. INRIA.</td>
+
+      <td>Designer &amp; Co-editor: Thomas Netter<br>
+
+      </td>
+
+    </tr>
+
+  
+  </tbody>
+</table>
+
+</body>
+</html>
