@@ -1,0 +1,51 @@
+/* Feuille de style commune des pages d'aide Scicos (LaTeX2HTML).
+   Harmonisée avec le manuel nsp (nsp2/man/html/manual.css) :
+   sans-serif, titres bleu marine, blocs de code bleu pâle, thème clair/sombre. */
+:root { color-scheme: light dark; }   /* suit le thème du système */
+
+/* l'attribut bgcolor="#FFFFFF" de <BODY> est surchargé ici */
+body {
+  background-color: Canvas;
+  color: CanvasText;
+  font-family: sans-serif;
+  line-height: 1.4;
+  max-width: 120ch;
+  margin: 1em auto;
+  padding: 0 .62em;
+}
+
+h1, h2, h3, h4, h5 {
+  color: #000066;
+  font-weight: bold;
+  line-height: 1.2;
+}
+h2, h3, h4 { margin-top: 2em; }
+
+a:link, a:visited { text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+tt, code, kbd, samp, pre { font-family: monospace; }
+
+/* blocs de code : même boîte que .programlisting du manuel nsp */
+pre {
+  background: #e6f0ff;
+  color: #000;
+  border: solid 1px #9bb8e8;
+  border-radius: 8px;
+  padding: 0.6em 0.8em;
+  overflow-x: auto;
+}
+
+table { border-collapse: collapse; }
+img { max-width: 100%; height: auto; }
+
+/* mode sombre : les bleus foncés sont illisibles sur fond noir */
+@media (prefers-color-scheme: dark) {
+  h1, h2, h3, h4, h5 { color: #9db7ff; }
+  a:link { color: #8ab4ff; }
+  a:visited { color: #c3a6ff; }
+  font[color="blue"] { color: #9db7ff; }
+  font[color="black"] { color: inherit; }
+  /* les formules/figures sont des images GIF/PNG sur fond blanc */
+  img { background: #fff; }
+}
